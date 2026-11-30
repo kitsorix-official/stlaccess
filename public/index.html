@@ -62,10 +62,10 @@
     mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
   }
 
-  /* Skip link */
+  /* Skip link - visible only on keyboard focus */
   .skip-link {
     position: absolute;
-    top: -40px;
+    top: 8px;
     left: 8px;
     background: var(--accent);
     color: #000;
@@ -74,9 +74,19 @@
     font-weight: 600;
     z-index: 1000;
     text-decoration: none;
-    transition: top .2s var(--ease);
+    transform: translateY(-200%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .2s var(--ease), opacity .2s var(--ease);
   }
-  .skip-link:focus { top: 8px; outline: 3px solid var(--text); outline-offset: 2px; }
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+    outline: 3px solid var(--text);
+    outline-offset: 2px;
+  }
 
   /* Focus styles */
   :focus-visible {
