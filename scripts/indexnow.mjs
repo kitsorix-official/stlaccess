@@ -29,14 +29,19 @@ async function submit(endpoint) {
   console.log(`${endpoint} -> ${res.status}`);
 }
 
-let failed = false;
+let succeeded = 0;
 for (const endpoint of ENDPOINTS) {
   try {
     await submit(endpoint);
+    succeeded += 1;
   } catch (err) {
-    failed = true;
     console.error(String(err?.message || err));
   }
 }
 
-if (failed) process.exit(1);
+if (succeeded === 0) {
+  console.error("IndexNow submission failed for all endpoints.");
+  process.exit(1);
+}
+
+console.log(`IndexNow submitted successfully to ${succeeded}/${ENDPOINTS.length} endpoint(s).`);
