@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="STLACCESS is being rebuilt. A faster, slimmer, community-driven hub of free tools for hobbyists. Bookmark this page for updates.">
+<meta name="theme-color" content="#050505">
+<title>STLACCESS — Rebuilding, Better</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    --bg: #050505;
+    --bg-elev: #0d0d0d;
+    --bg-elev-2: #141414;
+    --border: #1f1f1f;
+    --border-strong: #2a2a2a;
+    --text: #ededed;
+    --text-dim: #9a9a9a;
+    --text-mute: #6a6a6a;
+    --accent: #ff6b35;
+    --accent-dim: #b84a22;
+    --accent-glow: rgba(255, 107, 53, 0.18);
+    --radius: 14px;
+    --maxw: 1100px;
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Subtle background grid */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,107,53,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,107,53,0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  /* Skip link */
+  .skip-link {
+    position: absolute;
+    top: -40px;
+    left: 8px;
+    background: var(--accent);
+    color: #000;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    z-index: 1000;
+    text-decoration: none;
+    transition: top .2s var(--ease);
+  }
+  .skip-link:focus { top: 8px; outline: 3px solid var(--text); outline-offset: 2px; }
+
+  /* Focus styles */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Layout */
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Header */
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(5,5,5,0.72);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+    border-radius: 8px;
+    color: #000;
+    font-weight: 900;
+    font-size: 0.85rem;
+    letter-spacing: 0;
+  }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    background: var(--bg-elev);
+  }
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 var(--accent-glow);
+    animation: pulse 2.2s var(--ease) infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255,107,53,0.55); }
+    70% { box-shadow: 0 0 0 10px rgba(255,107,53,0); }
+    100% { box-shadow: 0 0 0 0 rgba(255,107,53,0); }
+  }
+
+  /* Hero */
+  .hero {
+    padding: 72px 0 56px;
+    text-align: center;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    color: var(--accent);
+    background: var(--bg-elev);
+    margin-bottom: 24px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 7vw, 4.2rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 20px;
+    font-weight: 800;
+  }
+  h1 .accent {
+    color: var(--accent);
+    position: relative;
+    display: inline-block;
+  }
+  h1 .accent::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 2px;
+    height: 6px;
+    background: var(--accent);
+    opacity: 0.18;
+    border-radius: 4px;
+    z-index: -1;
+  }
+  .lede {
+    max-width: 640px;
+    margin: 0 auto 32px;
+    font-size: clamp(1rem, 2.4vw, 1.15rem);
+    color: var(--text-dim);
+  }
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+  }
+  .btn-primary:hover { background: #ff7e4d; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn svg { width: 16px; height: 16px; }
+
+  /* Sections */
+  section { padding: 56px 0; }
+  .section-head { margin-bottom: 32px; }
+  .section-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  h2 {
+    font-size: clamp(1.5rem, 4vw, 2.1rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 0 0 12px;
+    font-weight: 700;
+  }
+  .section-sub {
+    color: var(--text-dim);
+    max-width: 640px;
+    margin: 0;
+  }
+
+  /* Cards */
+  .grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 960px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+  .card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: border-color .2s var(--ease), transform .2s var(--ease), background .2s var(--ease);
+  }
+  .card:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-elev-2);
+    transform: translateY(-2px);
+  }
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(255,107,53,0.1);
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .card-icon svg { width: 20px; height: 20px; }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .card p {
+    margin: 0;
+    color: var(--text-dim);
+    font-size: 0.95rem;
+  }
+
+  /* Why section */
+  .why {
+    background: linear-gradient(180deg, transparent, rgba(255,107,53,0.03), transparent);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .why-grid {
+    display: grid;
+    gap: 32px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 860px) {
+    .why-grid { grid-template-columns: 1fr 1fr; gap: 48px; }
+  }
+  .why p { color: var(--text-dim); margin: 0 0 14px; }
+  .why p strong { color: var(--text); font-weight: 600; }
+  .callout {
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    background: var(--bg-elev);
+    border-radius: 0 10px 10px 0;
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+
+  /* Progress */
+  .progress-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .progress-item {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    gap: 14px;
+    align-items: center;
+    padding: 16px 18px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .progress-icon {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .progress-icon.done { background: rgba(255,107,53,0.15); color: var(--accent); }
+  .progress-icon.doing { background: rgba(255,107,53,0.1); color: var(--accent); animation: pulse 2.2s infinite; }
+  .progress-icon.todo { background: var(--bg-elev-2); color: var(--text-mute); }
+  .progress-icon svg { width: 14px; height: 14px; }
+  .progress-label { font-weight: 600; font-size: 0.95rem; }
+  .progress-meta { font-size: 0.78rem; color: var(--text-mute); margin-top: 2px; }
+  .progress-tag {
+    font-size: 0.72rem;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--bg-elev-2);
+    color: var(--text-dim);
+    border: 1px solid var(--border-strong);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .progress-tag.done { color: var(--accent); border-color: rgba(255,107,53,0.3); }
+  .progress-tag.doing { color: var(--accent); border-color: rgba(255,107,53,0.4); background: rgba(255,107,53,0.08); }
+
+  /* Request section */
+  .request {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .request h3 {
+    margin: 0 0 8px;
+    font-size: 1.2rem;
+  }
+  .request p { color: var(--text-dim); margin: 0 0 18px; }
+  .request-steps {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) { .request-steps { grid-template-columns: repeat(3, 1fr); } }
+  .step {
+    padding: 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .step-num {
+    display: inline-block;
+    width: 26px; height: 26px;
+    line-height: 26px;
+    text-align: center;
+    background: var(--accent);
+    color: #000;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+  }
+  .step h4 { margin: 0 0 4px; font-size: 0.95rem; }
+  .step p { margin: 0; font-size: 0.88rem; color: var(--text-dim); }
+
+  /* FAQ */
+  details {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0;
+    margin-bottom: 10px;
+    transition: border-color .2s var(--ease);
+  }
+  details[open] { border-color: var(--border-strong); }
+  summary {
+    padding: 16px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "";
+    width: 18px; height: 18px;
+    flex-shrink: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff6b35' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+    background-size: contain;
+    background-repeat: no-repeat;
+    transition: transform .25s var(--ease);
+  }
+  details[open] summary::after { transform: rotate(180deg); }
+  details .answer {
+    padding: 0 20px 18px;
+    color: var(--text-dim);
+    font-size: 0.95rem;
+  }
+
+  /* Bookmark banner */
+  .bookmark {
+    background: linear-gradient(135deg, rgba(255,107,53,0.12), rgba(255,107,53,0.02));
+    border: 1px solid rgba(255,107,53,0.3);
+    border-radius: var(--radius);
+    padding: 24px;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr;
+    align-items: center;
+    text-align: center;
+  }
+  @media (min-width: 720px) {
+    .bookmark { grid-template-columns: 1fr auto; text-align: left; }
+  }
+  .bookmark h3 { margin: 0 0 6px; font-size: 1.15rem; }
+  .bookmark p { margin: 0; color: var(--text-dim); font-size: 0.95rem; }
+  .kbd {
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.82em;
+    color: var(--text);
+  }
+
+  /* Footer */
+  footer.site {
+    border-top: 1px solid var(--border);
+    padding: 32px 0 40px;
+    margin-top: 40px;
+    color: var(--text-mute);
+    font-size: 0.88rem;
+  }
+  .foot {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    text-align: center;
+  }
+  @media (min-width: 640px) {
+    .foot { flex-direction: row; justify-content: space-between; text-align: left; }
+  }
+  .foot .brand { font-size: 0.95rem; }
+  .foot-note { max-width: 420px; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(120%);
+    background: var(--bg-elev-2);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: transform .35s var(--ease);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast svg { width: 16px; height: 16px; color: var(--accent); }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity .6s var(--ease), transform .6s var(--ease);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  /* Divider */
+  hr.soft {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site" role="banner">
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="STLACCESS home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>STLACCESS</span>
+      </a>
+      <div class="status" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Rebuilding</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <span class="eyebrow reveal">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Coming soon · v2 in progress
+      </span>
+      <h1 id="hero-title" class="reveal">
+        We're taking it down<br>to build it <span class="accent">better</span>.
+      </h1>
+      <p class="lede reveal">
+        STLACCESS is getting a full overhaul — slimmer, faster, and built around the tools <em>you</em> actually ask for. Not what an algorithm thinks you need.
+      </p>
+      <div class="hero-actions reveal">
+        <button class="btn btn-primary" id="bookmarkBtn" type="button" aria-label="Bookmark this page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          Bookmark this page
+        </button>
+        <a class="btn btn-ghost" href="#progress">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          See progress
+        </a>
+      </div>
+    </section>
+
+    <hr class="soft">
+
+    <!-- WHAT -->
+    <section class="wrap reveal" aria-labelledby="what-title">
+      <div class="section-head">
+        <span class="section-label">What's changing</span>
+        <h2 id="what-title">A leaner STLACCESS, built for hobbyists.</h2>
+        <p class="section-sub">General-purpose, high-quality tools for as many makers as possible — without the bloat, and without the brand-name baggage.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3>Faster &amp; slimmer</h3>
+          <p>The whole site is being rebuilt from the ground up. Less weight, quicker loads, cleaner experience.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Tools you request</h3>
+          <p>No more data-driven guesswork. Tell me what you need and I'll build it — free, open, and useful.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>For every hobbyist</h3>
+          <p>Broad, quality content for 3D printing, electronics, woodworking, coding, crafting — and beyond.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="why reveal" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-label">Why the reset</span>
+          <h2 id="why-title">The honest reason.</h2>
+        </div>
+
+        <div class="why-grid">
+          <div>
+            <p>I'm taking the current project offline and rebuilding it into something better. The short version: <strong>tabletop-branded searches and similar content are becoming a legal minefield</strong>.</p>
+            <p>More and more, companies are DMCA-ing content — often without even realizing it's their own legal teams or automated systems firing off claims. You've seen it happen to YouTubers. It's only a matter of time before a small project like this gets caught in the same crossfire.</p>
+            <p>Rather than wait for that to happen, I'm choosing to step back now and come back with something <strong>cleaner, safer, and more useful for everyone</strong>.</p>
+          </div>
+          <div>
+            <div class="callout" role="note">
+              <strong style="color: var(--accent); display:block; margin-bottom:6px;">I'm sorry for the trouble.</strong>
+              I know pulling content is frustrating — especially if you relied on it. I genuinely believe this reset is for the best, for all of us. The new version will be free, open, and built around what <em>you</em> actually need.
+            </div>
+            <p style="margin-top:16px;">Bookmark <strong style="color:var(--text);">stlaccess.com</strong> and check back every now and then. I'll keep this page updated with progress as things move forward.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section class="wrap reveal" aria-labelledby="progress-title" id="progress">
+      <div class="section-head">
+        <span class="section-label">Progress</span>
+        <h2 id="progress-title">Where things stand.</h2>
+        <p class="section-sub">This list gets updated as work happens. Check back often.</p>
+      </div>
+
+      <ol class="progress-list" aria-label="Rebuild progress">
+        <li class="progress-item">
+          <span class="progress-icon done" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <div>
+            <div class="progress-label">Decision made — old site taken offline</div>
+            <div class="progress-meta">Clean break from branded content</div>
+          </div>
+          <span class="progress-tag done">Done</span>
+        </li>
+        <li class="progress-item">
+          <span class="progress-icon done" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
+          <div>
+            <div class="progress-label">New direction defined</div>
+            <div class="progress-meta">Community-requested tools, general hobbyist focus</div>
+          </div>
+          <span class="progress-tag done">Done</span>
+        </li>
+        <li class="progress-item">
+          <span class="progress-icon doing" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          </span>
+          <div>
+            <div class="progress-label">Slimmer site architecture</div>
+            <div class="progress-meta">Faster load times, cleaner codebase</div>
+          </div>
+          <span class="progress-tag doing">In progress</span>
+        </li>
+        <li class="progress-item">
+          <span class="progress-icon todo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg>
+          </span>
+          <div>
+            <div class="progress-label">First wave of community tools</div>
+            <div class="progress-meta">Built from your requests, free for everyone</div>
+          </div>
+          <span class="progress-tag">Upcoming</span>
+        </li>
+        <li class="progress-item">
+          <span class="progress-icon todo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg>
+          </span>
+          <div>
+            <div class="progress-label">Public launch of STLACCESS v2</div>
+            <div class="progress-meta">Full site, open to everyone</div>
+          </div>
+          <span class="progress-tag">Upcoming</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- REQUEST -->
+    <section class="wrap reveal" aria-labelledby="request-title">
+      <div class="section-head">
+        <span class="section-label">Have your say</span>
+        <h2 id="request-title">Request a tool. I'll build it.</h2>
+        <p class="section-sub">The new STLACCESS is shaped by you. If a tool would speed up your project, ask for it — if I can make it, I will.</p>
+      </div>
+
+      <div class="request">
+        <h3>How it works</h3>
+        <p>Three simple steps. No sign-ups, no paywalls, no catch.</p>
+        <div class="request-steps">
+          <div class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h4>Think of a problem</h4>
+            <p>Something that slows your project down. A calculation, a converter, a generator, a planner.</p>
+          </div>
+          <div class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h4>Send the idea</h4>
+            <p>When the request channel opens, drop it here. Keep it simple — one tool, one purpose.</p>
+          </div>
+          <div class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h4>Use it free</h4>
+            <p>If I can build it, it goes live — free, open, and available to everyone. No strings attached.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKMARK -->
+    <section class="wrap reveal" aria-labelledby="bookmark-title">
+      <div class="bookmark">
+        <div>
+          <h3 id="bookmark-title">Bookmark this page.</h3>
+          <p>Updates will appear right here. Press <span class="kbd" aria-label="Control D keyboard shortcut">Ctrl</span> + <span class="kbd">D</span> <span aria-hidden="true">or</span> <span class="kbd" aria-label="Command D keyboard shortcut">⌘</span> + <span class="kbd">D</span> to save it.</p>
+        </div>
+        <button class="btn btn-primary" id="bookmarkBtn2" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          Bookmark
+        </button>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="wrap reveal" aria-labelledby="faq-title">
+      <div class="section-head">
+        <span class="section-label">Questions</span>
+        <h2 id="faq-title">Things you might be wondering.</h2>
+      </div>
+
+      <details>
+        <summary>Will the old content come back?</summary>
+        <div class="answer">Most of it won't, at least not in the same form. The branded searches and similar material are exactly what triggered the need for this reset. What comes back will be original, safer, and — honestly — more useful.</div>
+      </details>
+      <details>
+        <summary>Will STLACCESS still be free?</summary>
+        <div class="answer">Yes. Always. Every tool and piece of content on the new site will be free and open to anyone. That's not changing.</div>
+      </details>
+      <details>
+        <summary>How long will the rebuild take?</summary>
+        <div class="answer">No fixed date yet — I'd rather ship something good than rush something half-done. This page will be updated as milestones are hit, so bookmarking it is the best way to stay in the loop.</div>
+      </details>
+      <details>
+        <summary>What kinds of tools can I request?</summary>
+        <div class="answer">Anything that helps you move faster on a hobby project — calculators, converters, planners, generators, reference tools, small utilities. If it's buildable on the web and genuinely useful, it's a fair ask.</div>
+      </details>
+      <details>
+        <summary>Why not just fight the takedowns?</summary>
+        <div class="answer">Because the fight itself is the problem. Automated systems and overzealous legal teams don't distinguish between good-faith projects and piracy — and small creators always lose that war of attrition. Better to build something that doesn't need defending.</div>
+      </details>
+    </section>
+
+  </main>
+
+  <footer class="site" role="contentinfo">
+    <div class="wrap foot">
+      <a class="brand" href="#" aria-label="STLACCESS home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>STLACCESS</span>
+      </a>
+      <p class="foot-note">stlaccess.com · Rebuilding in the open · Free &amp; open for everyone.</p>
+      <p>© <span id="year"></span> STLACCESS</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toastMsg">Done</span>
+  </div>
+
+<script>
+  (function () {
+    'use strict';
+
+    // Year
+    var yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    // Toast
+    var toast = document.getElementById('toast');
+    var toastMsg = document.getElementById('toastMsg');
+    var toastTimer = null;
+    function showToast(msg) {
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    // Bookmark helper
+    function triggerBookmark() {
+      var isMac = /Mac|iPod|iPhone|iPad/.test(navigator.platform || '');
+      var key = isMac ? '⌘+D' : 'Ctrl+D';
+      // Try native bookmark dialog where supported
+      try {
+        if (window.sidebar && window.sidebar.addPanel) {
+          window.sidebar.addPanel(document.title, location.href, '');
+          showToast('Bookmark added');
+          return;
+        }
+        if (window.external && ('AddFavorite' in window.external)) {
+          window.external.AddFavorite(location.href, document.title);
+          showToast('Bookmark added');
+          return;
+        }
+      } catch (e) { /* ignore */ }
+
+      showToast('Press ' + key + ' to bookmark this page');
+    }
+
+    var b1 = document.getElementById('bookmarkBtn');
+    var b2 = document.getElementById('bookmarkBtn2');
+    if (b1) b1.addEventListener('click', triggerBookmark);
+    if (b2) b2.addEventListener('click', triggerBookmark);
+
+    // Reveal on scroll (respects reduced motion)
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var items = document.querySelectorAll('.reveal');
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      items.forEach(function (el) { io.observe(el); });
+    }
+  })();
+</script>
+</body>
+</html>

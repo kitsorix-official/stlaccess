@@ -1,0 +1,2 @@
+# Route all legacy paths to the root while the site is being rebuilt.
+/*  /  301
