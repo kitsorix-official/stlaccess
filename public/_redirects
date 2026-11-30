@@ -1,2 +1,1 @@
-# Route all legacy paths to the root while the site is being rebuilt.
-/*  /  301
+# No redirects. Unknown paths should 404 naturally.
