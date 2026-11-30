@@ -69,3 +69,5 @@ Disallow: /
 
 User-agent: Amazonbot
 Disallow: /
+
+Sitemap: https://stlaccess.com/sitemap.xml
