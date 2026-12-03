@@ -72,7 +72,7 @@ if (!csp) {
     "style-src 'self'",
     "object-src 'none'",
     "frame-ancestors 'none'",
-    "base-uri 'self'",
+    "base-uri 'none'",
   ]) {
     if (!csp.includes(need)) problems.push(`CSP is missing: ${need}`);
   }
