@@ -1,0 +1,16 @@
+---
+import { site } from '@/data/site';
+---
+
+<footer class="site" role="contentinfo">
+  <div class="wrap foot">
+    <a class="brand" href="/" aria-label={`${site.name} home`}>
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span>{site.name}</span>
+    </a>
+    <p class="foot-note">
+      {site.domain} · Tools only · No hosted files · Built for hobby &amp; semi-pro 3D printing.
+    </p>
+    <p>© <span id="year"></span> {site.name}</p>
+  </div>
+</footer>

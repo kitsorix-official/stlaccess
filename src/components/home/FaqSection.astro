@@ -1,0 +1,15 @@
+---
+import SectionHead from '@/components/ui/SectionHead.astro';
+import { faqs } from '@/data/home';
+---
+
+<section class="wrap reveal" aria-labelledby="faq-title">
+  <SectionHead label="Questions" title="Things you might be wondering." titleId="faq-title" />
+
+  {faqs.map((item) => (
+    <details>
+      <summary>{item.q}</summary>
+      <div class="answer">{item.a}</div>
+    </details>
+  ))}
+</section>

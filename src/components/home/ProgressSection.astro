@@ -1,0 +1,45 @@
+---
+import SectionHead from '@/components/ui/SectionHead.astro';
+import { progressItems } from '@/data/home';
+---
+
+<section class="wrap reveal" aria-labelledby="progress-title" id="progress">
+  <SectionHead
+    label="Progress"
+    title="Where the rebuild stands."
+    sub="Updated as milestones ship. First batch of tools is actively in development."
+    titleId="progress-title"
+  />
+
+  <ol class="progress-list" aria-label="Rebuild progress">
+    {
+      progressItems.map((item) => (
+        <li class="progress-item">
+          <span class={`progress-icon ${item.status}`} aria-hidden="true">
+            {item.status === 'done' && (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            )}
+            {item.status === 'doing' && (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+              </svg>
+            )}
+            {item.status === 'todo' && (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+              </svg>
+            )}
+          </span>
+          <div>
+            <div class="progress-label">{item.label}</div>
+            <div class="progress-meta">{item.meta}</div>
+          </div>
+          <span class={`progress-tag ${item.status !== 'todo' ? item.status : ''}`.trim()}>{item.tag}</span>
+        </li>
+      ))
+    }
+  </ol>
+</section>

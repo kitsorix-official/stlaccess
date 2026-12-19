@@ -1,0 +1,29 @@
+---
+import SectionHead from '@/components/ui/SectionHead.astro';
+import { requestSteps } from '@/data/home';
+---
+
+<section class="wrap reveal" aria-labelledby="request-title">
+  <SectionHead
+    label="Coming after launch"
+    title="Built around real printing bottlenecks."
+    sub="Once the first core tools are live, a simple request channel will open for new 3D printing calculators and workflow utilities."
+    titleId="request-title"
+  />
+
+  <div class="request">
+    <h3>How requests will work</h3>
+    <p>Simple, focused utilities — no sign-ups, no paywalls, and no hosted model files.</p>
+    <div class="request-steps">
+      {
+        requestSteps.map((step) => (
+          <div class="step">
+            <span class="step-num" aria-hidden="true">{step.num}</span>
+            <h4>{step.title}</h4>
+            <p>{step.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

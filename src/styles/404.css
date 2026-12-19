@@ -1,0 +1,215 @@
+body.page-404 {
+  min-height: 100vh;
+}
+
+body.page-404 .wrap {
+  max-width: 760px;
+  padding: 40px 20px 56px;
+}
+
+body.page-404 header.site {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+body.page-404 .code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: var(--accent);
+  font-size: 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 5px 11px;
+  background: var(--bg-elev);
+}
+
+body.page-404 .hero {
+  text-align: center;
+  padding: 40px 0 24px;
+}
+body.page-404 .eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+body.page-404 h1 {
+  font-size: clamp(2.3rem, 8vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin: 0 0 12px;
+  font-weight: 800;
+}
+body.page-404 h1 .accent {
+  color: var(--accent);
+}
+body.page-404 .lede {
+  max-width: 540px;
+  margin: 0 auto 24px;
+  color: var(--text-dim);
+  font-size: 1rem;
+}
+body.page-404 .btn {
+  padding: 11px 18px;
+  font-size: 0.9rem;
+}
+
+body.page-404 .game-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+}
+body.page-404 .game-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+body.page-404 .game-head h2 {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+}
+body.page-404 .game-sub {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+body.page-404 .stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+body.page-404 .stat {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  min-width: 76px;
+}
+body.page-404 .stat strong {
+  display: block;
+  color: var(--text);
+  font-size: 1rem;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+body.page-404 .board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+@media (max-width: 460px) {
+  body.page-404 .board {
+    gap: 8px;
+  }
+}
+
+body.page-404 .tile {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(180deg, #1a1a1a, #121212);
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-family: inherit;
+  transition: transform 0.15s var(--ease), border-color 0.2s, background 0.2s, color 0.2s,
+    box-shadow 0.2s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+body.page-404 .tile:hover:not(.matched):not(.flipped) {
+  transform: translateY(-2px);
+  border-color: #444;
+}
+body.page-404 .tile:active:not(.matched) {
+  transform: translateY(0);
+}
+body.page-404 .tile.flipped {
+  background: #1e1e1e;
+  border-color: #444;
+  color: var(--text);
+}
+body.page-404 .tile.matched {
+  background: rgba(255, 107, 53, 0.1);
+  border-color: rgba(255, 107, 53, 0.55);
+  color: var(--accent);
+  cursor: default;
+  box-shadow: 0 0 0 1px rgba(255, 107, 53, 0.15) inset;
+}
+
+body.page-404 .game-msg {
+  text-align: center;
+  margin: 18px 0 0;
+  min-height: 1.6em;
+  color: var(--text-dim);
+  font-size: 0.92rem;
+}
+body.page-404 .game-msg.win {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+body.page-404 .egg {
+  display: none;
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 107, 53, 0.3);
+  background: rgba(255, 107, 53, 0.06);
+  color: #d8d8d8;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  text-align: center;
+}
+body.page-404 .egg.show {
+  display: block;
+}
+body.page-404 .egg strong {
+  color: var(--text);
+}
+body.page-404 .egg .egg-accent {
+  color: var(--accent);
+}
+body.page-404 .egg .egg-strong {
+  color: #ffffff;
+}
+
+body.page-404 footer.site {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: #9a9a9a;
+  font-size: 0.85rem;
+}
+body.page-404 footer a {
+  color: #d6d6d6;
+  text-decoration: none;
+}
+body.page-404 footer a:hover {
+  color: var(--accent);
+}

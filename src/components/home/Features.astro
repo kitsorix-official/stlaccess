@@ -1,0 +1,18 @@
+---
+import SectionHead from '@/components/ui/SectionHead.astro';
+import FeatureCard from '@/components/ui/FeatureCard.astro';
+import { features } from '@/data/home';
+---
+
+<section class="wrap reveal" aria-labelledby="what-title">
+  <SectionHead
+    label="The new direction"
+    title="Built for hobby & semi-pro 3D printing."
+    sub="A focused utility hub dedicated strictly to 3D printing math, slicer physics, and browser-side mesh checks — nothing else."
+    titleId="what-title"
+  />
+
+  <div class="grid grid-3">
+    {features.map((feature) => <FeatureCard icon={feature.icon} title={feature.title} body={feature.body} />)}
+  </div>
+</section>

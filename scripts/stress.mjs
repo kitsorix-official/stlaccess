@@ -126,18 +126,32 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(file).pipe(res);
 });
 
+function findLocalAsset(html, pattern) {
+  const match = html.match(pattern);
+  return match ? match[1] : null;
+}
+
+const indexHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+const notFoundHtml = fs.readFileSync(path.join(dist, "404.html"), "utf8");
+const homeCss = findLocalAsset(indexHtml, /href="([^"]+\.css)"/);
+const homeJs = findLocalAsset(indexHtml, /src="([^"]+home[^"]*\.js)"/) || findLocalAsset(indexHtml, /src="([^"]+\.js)"/);
+const notFoundCss = findLocalAsset(notFoundHtml, /href="([^"]+\.css)"/);
+const notFoundJs = findLocalAsset(notFoundHtml, /src="([^"]+404[^"]*\.js)"/) || findLocalAsset(notFoundHtml, /src="([^"]+\.js)"/);
+
 const targets = [
   { path: "/", status: 200, contains: "STLACCESS" },
-  { path: "/404.html", status: 200, contains: "Missing Files Memory Match" },
-  { path: "/css/main.css", status: 200, contains: "--accent" },
-  { path: "/css/404.css", status: 200, contains: ".board" },
-  { path: "/js/main.js", status: 200, contains: "bookmarkBtn" },
-  { path: "/js/404.js", status: 200, contains: "symbols" },
+  { path: "/404.html", status: 200, contains: "404 Memory Match" },
   { path: "/robots.txt", status: 200, contains: "Sitemap: https://stlaccess.com/sitemap.xml" },
   { path: "/sitemap.xml", status: 200, contains: "<loc>https://stlaccess.com/</loc>" },
-  { path: "/missing-page", status: 404, contains: "Missing Files Memory Match" },
+  { path: "/missing-page", status: 404, contains: "404 Memory Match" },
   { path: "/..%2f..%2fetc%2fpasswd", status: 404 },
 ];
+
+for (const asset of [homeCss, homeJs, notFoundCss, notFoundJs]) {
+  if (asset && asset.startsWith("/")) {
+    targets.push({ path: asset, status: 200 });
+  }
+}
 
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const { port } = server.address();

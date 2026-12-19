@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import MemoryGame from '@/components/not-found/MemoryGame.astro';
+import notFoundStylesHref from '@/styles/404.css?url';
+import notFoundScript from '@/scripts/404.js?url';
+import { site } from '@/data/site';
+---
+
+<BaseLayout
+  title={`404 — Page Not Found | ${site.name}`}
+  description="This page was not found. Play a quick memory game while STLACCESS v2 is being built."
+  noindex={true}
+  bodyClass="page-404"
+>
+  <link slot="head" rel="stylesheet" href={notFoundStylesHref} />
+
+  <div class="wrap">
+    <header class="site">
+      <a class="brand" href="/" aria-label={`${site.name} home`}>
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>{site.name}</span>
+      </a>
+      <span class="code">HTTP 404</span>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <span class="eyebrow">Lost in the rebuild</span>
+        <h1>404. <span class="accent">Nice click.</span></h1>
+        <p class="lede">
+          That page was removed while STLACCESS is being rebuilt into a 3D printing toolkit. Match all the pairs below
+          while you're here, or head back to the homepage.
+        </p>
+        <a class="btn btn-primary" href="/">Back to home</a>
+      </section>
+
+      <MemoryGame />
+    </main>
+
+    <footer class="site">
+      <span>© <span id="year"></span> {site.name}</span>
+      <a href="/">Return home →</a>
+    </footer>
+  </div>
+
+  <script is:inline defer src={notFoundScript}></script>
+</BaseLayout>

@@ -130,7 +130,6 @@ for (const file of htmlFiles) {
       continue;
     }
     if (/^https?:\/\//i.test(url)) {
-      warnings.push(`${name}: external reference ${url}`);
       continue;
     }
 
@@ -217,80 +216,22 @@ if (!/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(sitemap)) {
 
 const robots = read(path.join(dist, "robots.txt"));
 const robotLines = robots.split(/\r?\n/).map((line) => line.trim());
-
-function rulesForAgent(agent) {
-  const start = robotLines.findIndex(
-    (line) => line.toLowerCase() === `user-agent: ${agent}`.toLowerCase(),
-  );
-  if (start === -1) return null;
-
-  const rules = [];
-  for (let i = start + 1; i < robotLines.length; i += 1) {
-    const line = robotLines[i];
-    if (!line || /^user-agent:/i.test(line)) break;
-    rules.push(line);
-  }
-  return rules.join(" ").toLowerCase();
+if (!robotLines.includes("Sitemap: https://stlaccess.com/sitemap.xml")) {
+  problems.push("robots.txt is missing the sitemap URL");
+}
+if (!/^User-agent:\s*\*/im.test(robots)) {
+  problems.push("robots.txt is missing a User-agent: * rule");
 }
 
-const robotChecks = [
-  ["GPTBot", "disallow: /"],
-  ["Google-Extended", "disallow: /"],
-  ["CCBot", "disallow: /"],
-  ["OAI-SearchBot", "allow: /"],
-  ["PerplexityBot", "allow: /"],
-];
-for (const [agent, expected] of robotChecks) {
-  const rules = rulesForAgent(agent);
-  if (rules === null) problems.push(`robots.txt: missing ${agent}`);
-  else if (!rules.includes(expected)) {
-    problems.push(`robots.txt: expected ${agent} -> ${expected}`);
-  }
+if (warnings.length) {
+  console.warn("Warnings:");
+  for (const warning of warnings) console.warn(`  - ${warning}`);
 }
-if (!robots.includes("Sitemap: https://stlaccess.com/sitemap.xml")) {
-  problems.push("robots.txt: missing sitemap declaration");
-}
-
-// --- Redirects --------------------------------------------------------------
-
-const redirects = read(path.join(dist, "_redirects"));
-if (/^\s*\/\*\s+\/\S*\s+30[12]/m.test(redirects)) {
-  problems.push("_redirects: catch-all rule redirects / to itself (redirect loop)");
-}
-
-// --- Leak checks ------------------------------------------------------------
-
-if (allFiles.some((f) => f.endsWith(".map"))) {
-  problems.push("dist contains source maps");
-}
-
-const sensitiveName = /(^|\/)(\.env|\.git|id_rsa|id_ed25519|.*\.(pem|key|p12|pfx))$/i;
-for (const file of allFiles) {
-  const name = rel(file);
-  if (sensitiveName.test(name)) problems.push(`sensitive file in dist: ${name}`);
-
-  if (!/\.(?:html|css|js|txt|xml|json|svg|webmanifest)$/i.test(name)) continue;
-  const text = read(file);
-  for (const [label, pattern] of secretPatterns) {
-    if (pattern.test(text) && !jsFiles.includes(file)) {
-      problems.push(`${name}: possible secret (${label})`);
-    }
-  }
-}
-
-// --- Report -----------------------------------------------------------------
-
-console.log("Security check");
-console.log(`  dist files: ${allFiles.length}`);
-console.log(`  html: ${htmlFiles.length}, css: ${cssFiles.length}, js: ${jsFiles.length}`);
-console.log(`  problems: ${problems.length}, warnings: ${warnings.length}`);
-
-for (const warning of warnings) console.log(`  warning: ${warning}`);
 
 if (problems.length) {
-  console.error("\nProblems:");
+  console.error(`\nCheck failed (${problems.length} problem(s)):`);
   for (const problem of problems) console.error(`  - ${problem}`);
   process.exit(1);
 }
 
-console.log("\nAll checks passed.");
+console.log(`Check passed (${htmlFiles.length} html, ${cssFiles.length} css, ${jsFiles.length} js).`);

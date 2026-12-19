@@ -1,0 +1,42 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import Hero from '@/components/home/Hero.astro';
+import Features from '@/components/home/Features.astro';
+import WhySection from '@/components/home/WhySection.astro';
+import ProgressSection from '@/components/home/ProgressSection.astro';
+import RequestSection from '@/components/home/RequestSection.astro';
+import BookmarkSection from '@/components/home/BookmarkSection.astro';
+import FaqSection from '@/components/home/FaqSection.astro';
+import homeStylesHref from '@/styles/home.css?url';
+import homeScriptUrl from '@/scripts/home.js?url';
+---
+
+<BaseLayout>
+  <link slot="head" rel="stylesheet" href={homeStylesHref} />
+
+  <SiteHeader statusText="Building v2" showStatus={true} />
+
+  <main id="main">
+    <Hero />
+    <hr class="soft" />
+    <Features />
+    <WhySection />
+    <ProgressSection />
+    <RequestSection />
+    <BookmarkSection />
+    <FaqSection />
+  </main>
+
+  <SiteFooter />
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastMsg">Done</span>
+  </div>
+
+  <script is:inline defer src={homeScriptUrl}></script>
+</BaseLayout>
