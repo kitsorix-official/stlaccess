@@ -10,10 +10,9 @@ import RequestSection from '@/components/home/RequestSection.astro';
 import BookmarkSection from '@/components/home/BookmarkSection.astro';
 import FaqSection from '@/components/home/FaqSection.astro';
 import homeStylesHref from '@/styles/home.css?url';
-import homeScriptUrl from '@/scripts/home.js?url';
 ---
 
-<BaseLayout>
+<BaseLayout canonicalPath="/">
   <link slot="head" rel="stylesheet" href={homeStylesHref} />
 
   <SiteHeader statusText="Building v2" showStatus={true} />
@@ -38,5 +37,5 @@ import homeScriptUrl from '@/scripts/home.js?url';
     <span id="toastMsg">Done</span>
   </div>
 
-  <script is:inline defer src={homeScriptUrl}></script>
+  <script is:inline defer src="/js/home.js"></script>
 </BaseLayout>

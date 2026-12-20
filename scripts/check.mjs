@@ -43,6 +43,8 @@ const required = [
   "sitemap.xml",
   "_headers",
   "_redirects",
+  "js/home.js",
+  "js/404.js",
   "js/observer.js",
   "js/observatory.js",
   "9dbd07f275014956985b10cb375fe465.txt",

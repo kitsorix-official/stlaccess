@@ -22,10 +22,11 @@ if (fs.existsSync(astroBin)) {
   run("npx", ["--no-install", "astro", "build"]);
 }
 
-// Preserve legacy/diagnostic scripts that are intentionally shipped but not referenced by pages.
-const legacyScripts = ["observer.js", "observatory.js"];
+// Page scripts are served as same-origin external files so strict CSP does not block them.
+// Legacy/diagnostic scripts remain intentionally shipped as well.
+const shippedScripts = ["home.js", "404.js", "observer.js", "observatory.js"];
 fs.mkdirSync(path.join(distDir, "js"), { recursive: true });
-for (const name of legacyScripts) {
+for (const name of shippedScripts) {
   const src = path.join(root, "src", "scripts", name);
   if (fs.existsSync(src)) {
     fs.copyFileSync(src, path.join(distDir, "js", name));

@@ -2,7 +2,6 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import MemoryGame from '@/components/not-found/MemoryGame.astro';
 import notFoundStylesHref from '@/styles/404.css?url';
-import notFoundScript from '@/scripts/404.js?url';
 import { site } from '@/data/site';
 ---
 
@@ -43,5 +42,5 @@ import { site } from '@/data/site';
     </footer>
   </div>
 
-  <script is:inline defer src={notFoundScript}></script>
+  <script is:inline defer src="/js/404.js"></script>
 </BaseLayout>

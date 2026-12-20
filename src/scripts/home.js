@@ -48,20 +48,18 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const revealEls = document.querySelectorAll('.reveal');
 
-  if (reduce) {
-    revealEls.forEach((el) => el.classList.add('visible'));
+  // Progressive enhancement: if this script fails to load, CSS keeps content visible.
+  if (reduce || !('IntersectionObserver' in window)) {
     return;
   }
 
-  if (!('IntersectionObserver' in window)) {
-    revealEls.forEach((el) => el.classList.add('visible'));
-    return;
-  }
+  revealEls.forEach((el) => el.classList.add('pending'));
 
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
+          entry.target.classList.remove('pending');
           entry.target.classList.add('visible');
           io.unobserve(entry.target);
         }
