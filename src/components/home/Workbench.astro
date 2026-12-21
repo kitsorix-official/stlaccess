@@ -403,9 +403,12 @@ const faqs = [
     <h3 id="wb-faq-heading">Frequently Asked Questions</h3>
     <div class="wb-faq-list">
       {
-        faqs.map((faq) => (
-          <div>
-            <h4>{faq.q}</h4>
+        faqs.map((faq, index) => (
+          <div class="wb-faq-card">
+            <div class="wb-faq-top">
+              <span class="wb-faq-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <h4>{faq.q}</h4>
+            </div>
             <p>{faq.a}</p>
           </div>
         ))

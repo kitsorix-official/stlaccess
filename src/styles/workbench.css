@@ -542,27 +542,61 @@
 }
 .wb-faq-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 4px;
 }
-.wb-faq-list > div {
-  padding: 16px 0;
-  border-top: 1px solid #24242c;
+.wb-faq-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid #24242c;
+  border-radius: 8px;
+  background: #141418;
+  transition: border-color 0.2s, transform 0.15s var(--ease);
 }
-.wb-faq-list > div:first-child {
-  padding-top: 8px;
-  border-top: 0;
+.wb-faq-card:hover {
+  border-color: #ff6b35;
+  transform: translateY(-2px);
 }
-.wb-faq-list h4 {
+.wb-faq-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.wb-faq-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 107, 53, 0.35);
+  border-radius: 6px;
+  background: rgba(255, 107, 53, 0.08);
+  color: #ff6b35;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.wb-faq-card h4 {
   margin: 0;
   color: #f4f4f5;
   font-size: 1rem;
+  line-height: 1.45;
 }
-.wb-faq-list p {
-  margin-top: 4px;
+.wb-faq-card p {
+  margin: 0;
+  color: #a1a1aa;
+  font-size: 0.92rem;
+  line-height: 1.7;
 }
 
 @media (min-width: 640px) {
   .wb-field-grid,
-  .wb-formula-grid {
+  .wb-formula-grid,
+  .wb-faq-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .wb-card-grid {
