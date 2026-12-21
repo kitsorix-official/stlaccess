@@ -1,49 +1,57 @@
 ---
-import { site, pillars } from '@/data/site';
+import { site } from '@/data/site';
 
-interface Props {
-  statusText?: string;
-  showStatus?: boolean;
-}
-
-const { statusText = 'Building v2', showStatus = true } = Astro.props;
+const pathname = Astro.url.pathname;
+const links = [
+  {
+    href: '/tools/stl-inspector/',
+    label: 'Inspector',
+    current: pathname === '/tools/stl-inspector/',
+  },
+  {
+    href: '/tools/',
+    label: 'Tools',
+    current: pathname.startsWith('/tools/') && pathname !== '/tools/stl-inspector/',
+  },
+  { href: '/scale/', label: 'Scale', current: pathname.startsWith('/scale/') },
+  { href: '/fdm/', label: 'FDM', current: pathname.startsWith('/fdm/') },
+  { href: '/mesh/', label: 'Mesh', current: pathname.startsWith('/mesh/') },
+];
 ---
 
-<header class="site" role="banner">
-  <div class="wrap nav">
-    <a class="brand" href="/" aria-label={`${site.name} home`}>
-      <span class="brand-mark" aria-hidden="true">S</span>
-      <span>{site.name}</span>
+<header class="site-header" role="banner">
+  <div class="site-header-inner">
+    <a class="site-brand" href="/" aria-label={`${site.name} home`}>
+      <span class="site-brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+          <polyline points="3 7 12 12 21 7"></polyline>
+          <line x1="12" y1="22" x2="12" y2="12"></line>
+        </svg>
+      </span>
+      <span>stl<span class="site-brand-accent">access</span></span>
     </a>
-
-    <nav class="pillar-nav" id="pillar-nav" aria-label="Site sections">
-      {
-        pillars.map((pillar) => (
-          <a href={pillar.path} aria-current={Astro.url.pathname.startsWith(pillar.path) ? 'page' : undefined}>
-            {pillar.title}
-          </a>
-        ))
-      }
-      <a href="/about/">About</a>
-    </nav>
-
-    {
-      showStatus && (
-        <div class="status" role="status" aria-live="polite">
-          <span class="status-dot" aria-hidden="true" />
-          <span>{statusText}</span>
-        </div>
-      )
-    }
 
     <button
       class="nav-toggle"
       type="button"
       data-nav-toggle
-      aria-controls="pillar-nav"
+      aria-controls="primary-nav"
       aria-expanded="false"
+      aria-label="Open navigation"
     >
-      Menu
+      <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>Menu</span>
     </button>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+      {
+        links.map((link) => (
+          <a href={link.href} aria-current={link.current ? 'page' : undefined}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
   </div>
 </header>

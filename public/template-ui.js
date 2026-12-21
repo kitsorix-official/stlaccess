@@ -6,11 +6,31 @@
   });
 
   const toggle = document.querySelector('[data-nav-toggle]');
-  const nav = document.getElementById('pillar-nav');
+  const nav = document.getElementById('primary-nav');
   if (toggle && nav) {
-    toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('is-open');
+    const setNavOpen = (open) => {
+      nav.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    };
+
+    toggle.addEventListener('click', () => {
+      setNavOpen(!nav.classList.contains('is-open'));
+    });
+
+    nav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setNavOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        setNavOpen(false);
+        toggle.focus();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 760) setNavOpen(false);
     });
   }
 

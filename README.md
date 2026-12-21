@@ -40,7 +40,7 @@ src/
     404.astro            # error page (noindex, links to / and /tools/)
     [...slug].astro      # all remaining pages from pages.json
   scripts/               # legacy/diagnostic shipped scripts
-  styles/                # global tokens, home chrome and content styles
+  styles/                # global tokens, responsive header, home chrome and content styles
 scripts/
   generate.mjs           # pages.json -> _redirects, llms.txt, index.md
   build.mjs              # generate -> astro build -> copy local JS -> sitemap.xml
