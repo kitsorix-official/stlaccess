@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-label="Eye-level comparison of 32 millimetre and 28 millimetre miniature classes">
+  <rect width="640" height="260" fill="#0d0d0d"/>
+  <line x1="40" y1="210" x2="600" y2="210" stroke="#2a2a2a" stroke-width="2"/>
+  <line x1="40" y1="88" x2="600" y2="88" stroke="#ff6b35" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="40" y="34" fill="#ededed" font-family="sans-serif" font-size="18" font-weight="700">Eye level stays the reference point</text>
+  <g fill="#ededed">
+    <circle cx="180" cy="76" r="16"/>
+    <rect x="166" y="94" width="28" height="116" rx="10"/>
+  </g>
+  <g fill="#9a9a9a">
+    <circle cx="460" cy="99" r="14"/>
+    <rect x="448" y="115" width="24" height="95" rx="9"/>
+  </g>
+  <text x="132" y="242" fill="#ff6b35" font-family="sans-serif" font-size="15" font-weight="700">32 mm class</text>
+  <text x="414" y="242" fill="#9a9a9a" font-family="sans-serif" font-size="15" font-weight="700">28 mm class</text>
+  <text x="300" y="80" fill="#ff6b35" font-family="sans-serif" font-size="13">eye line</text>
+  <text x="250" y="170" fill="#6a6a6a" font-family="sans-serif" font-size="13">28 / 32 = 87.5%</text>
+</svg>

@@ -13,7 +13,8 @@
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
-    "astro": "^7.5.2"
+    "astro": "^7.5.2",
+    "three": "0.188.0"
   },
   "allowScripts": {
     "esbuild@0.27.7": true,

@@ -2,40 +2,28 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SiteHeader from '@/components/layout/SiteHeader.astro';
 import SiteFooter from '@/components/layout/SiteFooter.astro';
-import Hero from '@/components/home/Hero.astro';
-import Features from '@/components/home/Features.astro';
-import WhySection from '@/components/home/WhySection.astro';
-import ProgressSection from '@/components/home/ProgressSection.astro';
-import RequestSection from '@/components/home/RequestSection.astro';
-import BookmarkSection from '@/components/home/BookmarkSection.astro';
-import FaqSection from '@/components/home/FaqSection.astro';
+import Workbench from '@/components/home/Workbench.astro';
 import homeStylesHref from '@/styles/home.css?url';
+import workbenchStylesHref from '@/styles/workbench.css?url';
 ---
 
-<BaseLayout canonicalPath="/">
+<BaseLayout
+  canonicalPath="/"
+  title="Local STL Scale Inspector, Viewer & 3D Print Math | STLACCESS"
+  description="Inspect STL dimensions, compare 28mm and 32mm tabletop scales, check FDM thin walls, and calculate filament weight 100% locally in your browser. Zero uploads."
+>
   <link slot="head" rel="stylesheet" href={homeStylesHref} />
+  <link slot="head" rel="stylesheet" href={workbenchStylesHref} />
+  <link slot="head" rel="alternate" type="text/markdown" href="/index.md" />
 
-  <SiteHeader statusText="Building v2" showStatus={true} />
+  <SiteHeader statusText="100% local · zero uploads" showStatus={true} />
 
-  <main id="main">
-    <Hero />
-    <hr class="soft" />
-    <Features />
-    <WhySection />
-    <ProgressSection />
-    <RequestSection />
-    <BookmarkSection />
-    <FaqSection />
+  <main id="main" class="wb-main">
+    <Workbench />
   </main>
 
   <SiteFooter />
 
-  <div class="toast" id="toast" role="status" aria-live="polite">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polyline points="20 6 9 17 4 12"></polyline>
-    </svg>
-    <span id="toastMsg">Done</span>
-  </div>
-
-  <script is:inline defer src="/js/home.js"></script>
+  <script is:inline type="module" src="/workbench.js"></script>
+  <script is:inline defer src="/template-ui.js"></script>
 </BaseLayout>

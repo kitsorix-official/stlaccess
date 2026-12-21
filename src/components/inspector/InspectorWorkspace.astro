@@ -1,0 +1,47 @@
+---
+interface Props {
+  heading?: string;
+  description?: string;
+}
+
+const {
+  heading = 'Local STL inspector',
+  description = 'Choose an ASCII or binary STL. Dimensions are shown in millimetres after unit detection; geometry stays in this tab.',
+} = Astro.props;
+---
+
+<section class="inspector" id="inspector" data-stl-inspector>
+  <div class="inspector-head">
+    <div>
+      <p class="eyebrow">Browser-only workspace</p>
+      <h2>{heading}</h2>
+      <p class="inspector-lede">{description}</p>
+    </div>
+    <div class="inspector-actions">
+      <label class="btn btn-primary" for="stl-file">Choose STL</label>
+      <input class="sr-only" id="stl-file" type="file" accept=".stl,model/stl" />
+      <button class="btn" type="button" data-reset-view>Reset view</button>
+      <button class="btn" type="button" data-toggle-wire aria-pressed="false">Wireframe</button>
+    </div>
+  </div>
+
+  <div class="inspector-grid">
+    <div class="viewport" data-inspector-drop>
+      <canvas data-inspector-canvas aria-label="3D preview of the loaded STL"></canvas>
+      <p class="viewport-hint" data-inspector-hint>Drop an STL here, or use Choose STL.</p>
+    </div>
+
+    <dl class="metrics">
+      <div><dt>Width (X)</dt><dd data-metric="width">—</dd></div>
+      <div><dt>Depth (Y)</dt><dd data-metric="depth">—</dd></div>
+      <div><dt>Height (Z)</dt><dd data-metric="height">—</dd></div>
+      <div><dt>Triangles</dt><dd data-metric="triangles">—</dd></div>
+      <div><dt>Volume</dt><dd data-metric="volume">—</dd></div>
+      <div><dt>Unit hint</dt><dd data-metric="units">—</dd></div>
+    </dl>
+  </div>
+
+  <p class="inspector-status" role="status" aria-live="polite" data-inspector-status>
+    No file loaded. Nothing is uploaded or stored.
+  </p>
+</section>

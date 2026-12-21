@@ -1,0 +1,69 @@
+---
+import ContentLayout from '@/layouts/ContentLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import ToolCta from '@/components/ui/ToolCta.astro';
+import RelatedNav from '@/components/ui/RelatedNav.astro';
+import { homeQuickLinks, pillarPages, type PageEntry, type PillarKey } from '@/data/site';
+
+interface Props {
+  page: PageEntry;
+}
+
+const { page } = Astro.props;
+const key = page.pillar as Exclude<PillarKey, 'core'>;
+const cards = pillarPages(key);
+---
+
+<ContentLayout page={page}>
+  <article class="article hub-page">
+    <Breadcrumbs page={page} />
+
+    <header class="article-head">
+      <p class="eyebrow">Pillar hub · {key}</p>
+      <h1>{page.h1}</h1>
+      <p class="lede">{page.lede}</p>
+      <ToolCta cta={page.cta} />
+    </header>
+
+    {
+      page.sections.map((section) => (
+        <section class="article-section">
+          <h2>{section.heading}</h2>
+          {section.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </section>
+      ))
+    }
+
+    <nav class="card-grid" aria-label={`${key} pages`}>
+      {
+        cards.map((card) => (
+          <a class="card" href={card.path}>
+            <span class="card-kind">{card.template}</span>
+            <strong>{card.title}</strong>
+            <span class="card-desc">{card.description}</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        ))
+      }
+    </nav>
+
+    <nav class="hub-crosslinks" aria-label="Other pillars">
+      <h2>Other sections</h2>
+      <ul>
+        {
+          homeQuickLinks()
+            .filter((entry) => entry.path !== page.path)
+            .map((entry) => (
+              <li>
+                <a href={entry.path}>{entry.title}</a>
+              </li>
+            ))
+        }
+      </ul>
+    </nav>
+
+    <RelatedNav page={page} />
+  </article>
+</ContentLayout>

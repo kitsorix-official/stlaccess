@@ -1,0 +1,31 @@
+---
+import GuideTemplate from '@/components/templates/GuideTemplate.astro';
+import CalculatorTemplate from '@/components/templates/CalculatorTemplate.astro';
+import HubTemplate from '@/components/templates/HubTemplate.astro';
+import InspectorTemplate from '@/components/templates/InspectorTemplate.astro';
+import { pages, type PageEntry } from '@/data/site';
+
+export function getStaticPaths() {
+  return pages
+    .filter((page) => page.path !== '/')
+    .map((page) => ({
+      params: { slug: page.path.replace(/^\//, '').replace(/\/$/, '') },
+      props: { page },
+    }));
+}
+
+const { page } = Astro.props as { page: PageEntry };
+---
+
+{
+  page.template === 'guide' && <GuideTemplate page={page} />
+}
+{
+  page.template === 'calculator' && <CalculatorTemplate page={page} />
+}
+{
+  page.template === 'hub' && <HubTemplate page={page} />
+}
+{
+  page.template === 'inspector' && <InspectorTemplate page={page} />
+}

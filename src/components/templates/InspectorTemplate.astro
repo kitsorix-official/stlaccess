@@ -1,0 +1,77 @@
+---
+import ContentLayout from '@/layouts/ContentLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import ToolCta from '@/components/ui/ToolCta.astro';
+import RelatedNav from '@/components/ui/RelatedNav.astro';
+import Diagram from '@/components/ui/Diagram.astro';
+import InspectorWorkspace from '@/components/inspector/InspectorWorkspace.astro';
+import type { PageEntry } from '@/data/site';
+
+interface Props {
+  page: PageEntry;
+}
+
+const { page } = Astro.props;
+---
+
+<ContentLayout page={page}>
+  <article class="article inspector-page">
+    <Breadcrumbs page={page} />
+
+    <header class="article-head">
+      <p class="eyebrow">Deep diagnostics · Tools</p>
+      <h1>{page.h1}</h1>
+      <p class="lede">{page.lede}</p>
+      <ToolCta cta={page.cta} label="Jump to the workspace" />
+    </header>
+
+    <InspectorWorkspace
+      heading="Mesh volume, watertight and thin-wall checks"
+      description="Load an STL to read corrected millimetre dimensions, triangle count, approximate volume, open edges and a unit-hint. The file stays in browser memory."
+    />
+
+    {
+      page.diagram && (
+        <Diagram
+          src={page.diagram}
+          alt="How a tenfold unit mismatch changes a model on screen"
+          caption="Ten times too small? Check centimetres versus millimetres before scaling."
+        />
+      )
+    }
+
+    {
+      page.sections.map((section) => (
+        <section class="article-section">
+          <h2>{section.heading}</h2>
+          {section.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+          {section.items && (
+            <ul>
+              {section.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))
+    }
+
+    <dl class="facts">
+      {page.facts.map((fact) => (
+        <div>
+          <dt>{fact.label}</dt>
+          <dd>{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <ToolCta
+      cta={{ label: 'Read the STL inspection guide', href: '/mesh/how-to-open-inspect-stl-files/' }}
+    />
+    <RelatedNav page={page} />
+  </article>
+
+  <script is:inline type="module" src="/app.js"></script>
+</ContentLayout>

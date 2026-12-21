@@ -1,0 +1,415 @@
+---
+const calculators = [
+  {
+    href: '/tools/scale-converter/',
+    title: 'Tabletop Scale & Slicer % Converter',
+    description: 'Convert 28mm, 32mm, 15mm, 1:35, 1:48, 1:56, and real-world ft/cm measurements.',
+  },
+  {
+    href: '/tools/filament-calculator/',
+    title: 'Filament Volume, Weight & Cost Calculator',
+    description: 'Convert mm³, cm³, or in³ mesh volumes into grams and spool cost across polymers.',
+  },
+  {
+    href: '/tools/resin-shrinkage-calculator/',
+    title: 'Resin Shrinkage & Tolerance Calculator',
+    description: 'Compute X/Y/Z cure compensation percentages and mechanical bore clearances.',
+  },
+  {
+    href: '/tools/layer-angle-calculator/',
+    title: 'Layer Height & Overhang Angle Calculator',
+    description: 'Calculate 0.2mm and 0.4mm nozzle stair-stepping and 30°–45° tilt angles.',
+  },
+  {
+    href: '/tools/calibration-stl-generator/',
+    title: 'Parametric Calibration .STL Generator',
+    description: 'Download local binary .stl height gauges and standard tabletop base discs.',
+  },
+];
+
+const ghostOptions = [
+  { value: 'none', label: 'None', pressed: true },
+  { value: '25mm', label: '25mm Base', pressed: false },
+  { value: '32mm', label: '32mm Base', pressed: false },
+  { value: '40mm', label: '40mm Base', pressed: false },
+  { value: 'human-28', label: '175cm Human @ 28mm', pressed: false },
+  { value: 'human-32', label: '175cm Human @ 32mm', pressed: false },
+];
+
+const scaleRows = [
+  ['32mm', '28mm', '87.5%', '1:50 → 1:56'],
+  ['28mm', '32mm', '114.3%', '1:56 → 1:50'],
+  ['15mm', '28mm', '186.7%', '1:100 → 1:56'],
+  ['1:35', '28mm (1:56)', '62.5%', '54mm → 28mm'],
+  ['1:56', '1:48', '116.7%', '28mm → 35mm'],
+  ['1:72', '1:56', '128.6%', '20mm → 28mm'],
+];
+
+const polymerRows = [
+  ['PLA', '1.24 g/cm³', '0.06–0.12 mm', '0.22 mm (0.2mm nozzle)'],
+  ['PETG', '1.27 g/cm³', '0.08–0.16 mm', '0.42 mm (0.4mm nozzle)'],
+  ['ABS / ASA', '1.04–1.07 g/cm³', '0.08–0.16 mm', '0.42 mm (0.4mm nozzle)'],
+  ['Photopolymer Resin', '1.12 g/cm³', '0.025–0.05 mm', '0.15 mm'],
+];
+
+const faqs = [
+  {
+    q: 'Are STL files uploaded to a server when using stlaccess?',
+    a: 'No STL files are ever uploaded to a server. The stlaccess inspector reads binary and ASCII STL buffers directly inside browser RAM using client-side JavaScript, with zero network transmission, zero tracking cookies, and zero backend storage.',
+  },
+  {
+    q: 'Why does an STL file import 10x too small or oversized in a resin slicer?',
+    a: 'STL files store raw vertex coordinates without an embedded unit flag, while filament slicers and resin slicers assume every coordinate represents 1 millimeter. A model exported in centimeters imports 10x too small, and a model exported in inches imports 25.4x too small.',
+  },
+  {
+    q: 'What slicer percentage converts a 32mm miniature to 28mm scale?',
+    a: 'Setting uniform slicer scale to 87.5% converts a 32mm miniature to 28mm scale. Dividing the target 28mm height by the source 32mm height yields 0.875, or 87.5%.',
+  },
+  {
+    q: 'How accurate is browser-based STL filament weight calculation?',
+    a: 'Browser-based signed tetrahedron integration computes exact solid mesh volume in cubic centimeters for watertight STL files. Solid filament mass is exact for 100% infill, while hollow or partial-infill prints require multiplying by your slicer infill and wall volume ratio.',
+  },
+];
+---
+
+<p id="inspector-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+<section class="wb-hero" aria-labelledby="wb-hero-title">
+  <p class="wb-badge">
+    <span class="wb-badge-dot" aria-hidden="true"></span>
+    <span>100% CLIENT-SIDE • ZERO UPLOADS • PROCESSED IN RAM</span>
+  </p>
+  <h1 id="wb-hero-title">Local STL Scale &amp; Print Inspector</h1>
+  <p class="wb-lede">
+    Check exact millimeter dimensions, fix slicer unit mismatches, compare tabletop scale references, and estimate
+    filament weight privately in your browser.
+  </p>
+</section>
+
+<section class="wb-tool" aria-label="Local STL scale and print inspector">
+  <div class="wb-tool-grid">
+    <div class="wb-viewport-panel">
+      <div class="wb-toolbar">
+        <div class="wb-toolbar-group">
+          <label class="wb-file-button" for="stl-file-input">
+            <span>Open .STL</span>
+            <input id="stl-file-input" class="sr-only" type="file" accept=".stl,.3mf" />
+          </label>
+          <button id="btn-load-sample" class="wb-text-button" type="button">Load 28mm Sample</button>
+        </div>
+
+        <div class="wb-toolbar-actions">
+          <div class="wb-segment" role="group" aria-label="Render mode">
+            <button id="btn-view-solid" class="wb-segment-button" type="button" aria-pressed="true">Solid</button>
+            <button id="btn-view-wire" class="wb-segment-button" type="button" aria-pressed="false">Wireframe</button>
+          </div>
+          <div class="wb-segment" role="group" aria-label="Nozzle wall check">
+            <button id="btn-nozzle-02" class="wb-segment-button" type="button" aria-pressed="false">0.2mm</button>
+            <button id="btn-nozzle-04" class="wb-segment-button" type="button" aria-pressed="true">0.4mm</button>
+          </div>
+          <button id="btn-zoom-in" class="wb-icon-button" type="button" aria-label="Zoom in">+</button>
+          <button id="btn-zoom-out" class="wb-icon-button" type="button" aria-label="Zoom out">−</button>
+          <button id="btn-reset-cam" class="wb-text-button" type="button">Reset</button>
+          <button id="btn-orbit-lock" class="wb-text-button" type="button" aria-pressed="false">Lock 3D Orbit</button>
+        </div>
+      </div>
+
+      <div
+        id="viewport-container"
+        class="wb-viewport"
+        tabindex="0"
+        aria-label="3D build plate viewport. Use arrow keys to rotate and zoom, or drag and drop an STL file."
+      >
+        <p class="wb-file-tag">
+          <span id="active-file-name">28mm-calibration-figure.stl</span> • 220×220mm Plate
+        </p>
+        <div id="drop-overlay" class="wb-drop-overlay">
+          <p>Drop .STL file to inspect in browser RAM</p>
+        </div>
+      </div>
+
+      <div class="wb-ghost-bar">
+        <p class="wb-label">Ghost Reference Overlays</p>
+        <div class="wb-ghost-buttons" role="group" aria-label="Ghost scale reference overlays">
+          {
+            ghostOptions.map((option) => (
+              <button
+                class="wb-ghost-button"
+                type="button"
+                data-ghost={option.value}
+                aria-pressed={option.pressed ? 'true' : 'false'}
+              >
+                {option.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="wb-side">
+      <section class="wb-panel" aria-labelledby="wb-panel-dims">
+        <div class="wb-panel-head">
+          <h2 id="wb-panel-dims">1. Dimensions &amp; Unit Fixer</h2>
+          <span class="wb-mono"><span id="tri-count">248</span> tris</span>
+        </div>
+        <div class="wb-stat-grid">
+          <div class="wb-stat">
+            <span class="wb-stat-label">X Width</span>
+            <strong id="dim-x">25.0 mm</strong>
+          </div>
+          <div class="wb-stat">
+            <span class="wb-stat-label">Y Depth</span>
+            <strong id="dim-y">25.0 mm</strong>
+          </div>
+          <div class="wb-stat">
+            <span class="wb-stat-label">Z Height</span>
+            <strong id="dim-z">30.8 mm</strong>
+          </div>
+        </div>
+        <p id="dim-inches" class="wb-submono">0.98 × 0.98 × 1.21 in</p>
+        <div class="wb-button-grid">
+          <button id="btn-scale-10" class="wb-small-button" type="button">×10 cm→mm</button>
+          <button id="btn-scale-254" class="wb-small-button" type="button">×25.4 in→mm</button>
+          <button id="btn-scale-1000" class="wb-small-button" type="button">×1000 m→mm</button>
+        </div>
+        <button id="btn-export-stl" class="wb-outline-button" type="button">Export Fixed Binary .STL</button>
+      </section>
+
+      <section class="wb-panel" aria-labelledby="wb-panel-scale">
+        <h2 id="wb-panel-scale">2. Target Scale &amp; Slicer %</h2>
+        <div class="wb-field-grid">
+          <div>
+            <label class="wb-field-label" for="select-source-scale">Current Scale</label>
+            <select id="select-source-scale" class="wb-select">
+              <option value="auto" selected>Auto (28mm)</option>
+              <option value="32mm">32mm</option>
+              <option value="28mm">28mm</option>
+              <option value="15mm">15mm</option>
+              <option value="1:35">1:35</option>
+              <option value="1:48">1:48</option>
+              <option value="1:56">1:56</option>
+            </select>
+          </div>
+          <div>
+            <label class="wb-field-label" for="select-target-scale">Target Scale</label>
+            <select id="select-target-scale" class="wb-select">
+              <option value="28mm" selected>28mm</option>
+              <option value="32mm">32mm</option>
+              <option value="15mm">15mm</option>
+              <option value="1:35">1:35</option>
+              <option value="1:48">1:48</option>
+              <option value="1:56">1:56</option>
+            </select>
+          </div>
+          <div>
+            <label class="wb-field-label" for="input-shrinkage">Shrinkage %</label>
+            <input
+              id="input-shrinkage"
+              class="wb-select"
+              type="number"
+              step="0.1"
+              min="0"
+              max="10"
+              value="0.0"
+            />
+          </div>
+        </div>
+        <div class="wb-result-row">
+          <div>
+            <p class="wb-field-label">Slicer Scale</p>
+            <strong id="slicer-percent">100.0%</strong>
+          </div>
+          <button id="btn-copy-percent" class="wb-primary-button" type="button">Copy %</button>
+        </div>
+      </section>
+
+      <section class="wb-panel" aria-labelledby="wb-panel-material">
+        <div class="wb-panel-head">
+          <h2 id="wb-panel-material">3. Material &amp; Printability</h2>
+          <label class="sr-only" for="select-polymer">Select polymer material</label>
+          <select id="select-polymer" class="wb-select wb-select-compact">
+            <option value="pla" selected>PLA 1.24 g/cm³</option>
+            <option value="petg">PETG 1.27 g/cm³</option>
+            <option value="abs">ABS 1.04 g/cm³</option>
+            <option value="resin">Resin 1.12 g/cm³</option>
+          </select>
+        </div>
+        <div class="wb-stat-grid">
+          <div class="wb-stat">
+            <span class="wb-stat-label">Volume</span>
+            <strong id="vol-cm3">2.87 cm³</strong>
+          </div>
+          <div class="wb-stat">
+            <span class="wb-stat-label">Est. Weight</span>
+            <strong id="est-weight">3.56 g</strong>
+          </div>
+          <div class="wb-stat">
+            <span class="wb-stat-label">Est. Cost</span>
+            <strong id="est-cost">$0.07</strong>
+          </div>
+        </div>
+        <div class="wb-badges">
+          <span id="manifold-badge" class="wb-status-badge is-pass">Watertight: Pass</span>
+          <span id="fdm-check-badge" class="wb-status-badge is-pass">0.4mm Nozzle: Ready</span>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="wb-calculators" aria-labelledby="wb-tools-heading">
+  <h2 id="wb-tools-heading">Specialized Local 3D Print Calculators</h2>
+  <div class="wb-card-grid">
+    {
+      calculators.map((item) => (
+        <a class="wb-card" href={item.href}>
+          <strong>{item.title}</strong>
+          <span>{item.description}</span>
+        </a>
+      ))
+    }
+  </div>
+</section>
+
+<article class="wb-reference" aria-labelledby="wb-reference-heading">
+  <h2 id="wb-reference-heading">3D Print Scale, Mesh &amp; Filament Engineering Reference</h2>
+
+  <section class="wb-panel wb-reference-panel" aria-labelledby="wb-direct-heading">
+    <h3 id="wb-direct-heading">What Does the Local STL Scale &amp; Print Inspector Do?</h3>
+    <p>
+      The Local STL Scale &amp; Print Inspector parses binary and ASCII STL files directly inside browser RAM without
+      uploading geometry to any server. Users measure millimeter bounding boxes, repair centimeter or inch unit
+      mismatches, compute exact tabletop slicer percentages, and verify 0.2mm or 0.4mm desktop FDM nozzle readiness.
+    </p>
+  </section>
+
+  <section class="wb-panel wb-reference-panel" aria-labelledby="wb-specs-heading">
+    <h3 id="wb-specs-heading">Core 3D Printing Formulas &amp; Baseline Constants</h3>
+    <dl class="wb-formula-grid">
+      <div>
+        <dt>Slicer Scale Formula</dt>
+        <dd><code>Scale % = (Target Scale / Source Scale) * 100</code></dd>
+      </div>
+      <div>
+        <dt>Adult Human Scale Baseline</dt>
+        <dd>1,750 mm (175 cm) measured foot-to-eye level</dd>
+      </div>
+      <div>
+        <dt>Mass Calculation Formula</dt>
+        <dd><code>Mass (g) = Volume (cm³) * Polymer Density (g/cm³)</code></dd>
+      </div>
+      <div>
+        <dt>Privacy Guarantee</dt>
+        <dd>100% client-side execution; zero network file transmission</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="wb-panel wb-reference-panel" aria-labelledby="wb-scale-table-heading">
+    <h3 id="wb-scale-table-heading">How Do Common Tabletop Scales Convert in a Slicer?</h3>
+    <p>
+      Filament slicers and resin slicers rescale miniatures uniformly by dividing the target millimeter standard by
+      the source millimeter standard.
+    </p>
+    <div class="wb-table-scroll">
+      <table class="wb-table">
+        <caption class="sr-only">Common tabletop scale conversion percentages for 3D printing slicers</caption>
+        <thead>
+          <tr>
+            <th scope="col">Source Scale</th>
+            <th scope="col">Target Scale</th>
+            <th scope="col">Slicer Scale %</th>
+            <th scope="col">Ratio Equivalent</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            scaleRows.map((row) => (
+              <tr>
+                <td>{row[0]}</td>
+                <td>{row[1]}</td>
+                <td class="wb-accent">{row[2]}</td>
+                <td>{row[3]}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="wb-links">
+      <a href="/scale/miniature-size-chart/">Miniature Size Chart →</a>
+      <a href="/scale/32mm-to-28mm-conversion/">32mm to 28mm Conversion Guide →</a>
+    </div>
+  </section>
+
+  <section class="wb-panel wb-reference-panel" aria-labelledby="wb-polymer-table-heading">
+    <h3 id="wb-polymer-table-heading">Which Filament Density and Nozzle Thresholds Apply to Miniatures?</h3>
+    <p>
+      Desktop FDM printers require minimum wall widths slightly above the selected nozzle diameter unless an Arachne
+      variable-width wall generator is enabled.
+    </p>
+    <div class="wb-table-scroll">
+      <table class="wb-table">
+        <caption class="sr-only">Polymer density, layer height, and minimum wall width thresholds for miniature printing</caption>
+        <thead>
+          <tr>
+            <th scope="col">Material</th>
+            <th scope="col">Density (g/cm³)</th>
+            <th scope="col">Typical Layer Height</th>
+            <th scope="col">Min Wall Width</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            polymerRows.map((row) => (
+              <tr>
+                <td>{row[0]}</td>
+                <td>{row[1]}</td>
+                <td>{row[2]}</td>
+                <td>{row[3]}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="wb-links">
+      <a href="/fdm/miniature-printing-guide/">FDM Miniature Printing Guide →</a>
+      <a href="/fdm/convert-resin-stl-to-fdm/">Pre-Supported Resin STLs on FDM →</a>
+      <a href="/fdm/arachne-vs-classic-wall-generator/">Arachne vs. Classic Wall Generator →</a>
+    </div>
+  </section>
+
+  <section class="wb-panel wb-reference-panel" aria-labelledby="wb-workflow-heading">
+    <h3 id="wb-workflow-heading">How to Verify an STL File Size Before Slicing</h3>
+    <ol class="wb-steps">
+      <li>
+        Load a local <code>.stl</code> file into the browser viewport to read exact X, Y, and Z millimeter bounds.
+      </li>
+      <li>Apply a <code>×10</code> or <code>×25.4</code> unit fix immediately if the model imports smaller than 5 mm.</li>
+      <li>
+        Toggle the <code>175cm Human @ 28mm</code> or <code>32mm</code> ghost overlay to verify eye-level proportions.
+      </li>
+      <li>Copy the calculated slicer percentage or export a corrected binary <code>.stl</code> directly from browser memory.</li>
+    </ol>
+    <div class="wb-links">
+      <a href="/mesh/how-to-open-inspect-stl-files/">How to Inspect STL Files →</a>
+      <a href="/mesh/fix-slicer-scaling-and-unit-errors/">Fix Slicer Unit Errors →</a>
+    </div>
+  </section>
+
+  <section class="wb-panel wb-reference-panel" aria-labelledby="wb-faq-heading">
+    <h3 id="wb-faq-heading">Frequently Asked Questions</h3>
+    <div class="wb-faq-list">
+      {
+        faqs.map((faq) => (
+          <div>
+            <h4>{faq.q}</h4>
+            <p>{faq.a}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</article>

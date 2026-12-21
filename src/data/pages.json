@@ -1,0 +1,2146 @@
+{
+  "site": "https://stlaccess.com",
+  "trailingSlash": true,
+  "constraints": {
+    "noCopyrightedGameIPs": true,
+    "noPrinterOrSlicerBrands": true,
+    "noProductReviews": true,
+    "colors": {
+      "background": "#050505",
+      "accent": "#ff6b35",
+      "accentText": "#050505"
+    }
+  },
+  "templates": {
+    "inspector": "Homepage / 3D Inspector workspace",
+    "guide": "Article guide with breadcrumbs, CTA and related references",
+    "calculator": "Client-side calculator with visible formula",
+    "hub": "Guide template with card-grid variant"
+  },
+  "pillars": [
+    {
+      "key": "tools",
+      "path": "/tools/",
+      "title": "Local Tools",
+      "description": "Browser utilities and calculators."
+    },
+    {
+      "key": "scale",
+      "path": "/scale/",
+      "title": "Scale Standards",
+      "description": "Ratios, conversions and measurement."
+    },
+    {
+      "key": "fdm",
+      "path": "/fdm/",
+      "title": "Fine-Detail FDM",
+      "description": "Filament printing engineering."
+    },
+    {
+      "key": "mesh",
+      "path": "/mesh/",
+      "title": "Mesh Preparation",
+      "description": "STL, units and geometry prep."
+    }
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "template": "inspector",
+      "phase": 1,
+      "pillar": "core",
+      "title": "Local STL Scale Inspector, Viewer & 3D Print Math",
+      "h1": "Local STL Scale & Print Inspector",
+      "description": "Inspect STL dimensions, compare 28mm and 32mm tabletop scales, check FDM thin walls, and calculate filament weight 100% locally in your browser. Zero uploads.",
+      "lede": "Drop an STL into the browser to read real dimensions, spot unit errors and convert tabletop scale percentages. All processing stays on your device.",
+      "cta": {
+        "label": "Open the STL inspector",
+        "href": "/tools/stl-inspector/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [],
+      "sections": [
+        {
+          "heading": "A workbench, not a file host",
+          "paragraphs": [
+            "STLACCESS runs entirely in your browser. The inspector parses STL geometry in memory, reports bounding-box dimensions, triangle counts and likely unit mistakes, and never sends a file to a server.",
+            "Use it as a quick pre-flight check before slicing, or follow a guide to understand what the numbers mean for miniature and terrain printing."
+          ],
+          "items": [
+            "Local STL parsing with no account, upload or download queue.",
+            "Scale percentages grounded in a 175 cm human baseline.",
+            "Plain formulae you can verify with the linked calculators."
+          ]
+        },
+        {
+          "heading": "Start with a measurement",
+          "paragraphs": [
+            "Measure a known feature on a model, open the scale converter and enter the target scale. The deep inspector adds volume, watertight and thin-wall diagnostics for files that need a closer look."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Processing",
+          "value": "Browser RAM only"
+        },
+        {
+          "label": "Upload",
+          "value": "None"
+        },
+        {
+          "label": "Baseline",
+          "value": "175 cm human"
+        }
+      ],
+      "formulas": [],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/about/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "core",
+      "title": "Engineering Methodology & Scale Constants",
+      "h1": "How STLACCESS calculates scale and material values",
+      "description": "The measurement baseline, polymer constants and zero-affiliation policy behind every STLACCESS guide and calculator.",
+      "lede": "Every number on this site comes from a stated convention. Here is the baseline, the unit handling and the editorial rules.",
+      "cta": {
+        "label": "Open the STL inspector",
+        "href": "/tools/stl-inspector/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [],
+      "sections": [
+        {
+          "heading": "The 175 cm baseline",
+          "paragraphs": [
+            "Scale labels such as 28 mm and 32 mm describe a class of miniature, not a single universal ratio. We use a 175 cm adult human as the reference figure and state whether a measurement is eye level or top of head.",
+            "When a guide says 1:56 or 1:50, that ratio is derived from the baseline and rounded to the convention most often used by tabletop hobbyists. Percentages are kept exact so slicer input stays repeatable."
+          ]
+        },
+        {
+          "heading": "Units before percentages",
+          "paragraphs": [
+            "STL files carry no reliable unit metadata. A model that looks ten times too small is usually a cm-to-mm mismatch, and a model off by 25.4 times is usually an inch-to-mm mismatch. Fix units before applying any scale factor.",
+            "Volume and weight calculators use gram-per-cubic-centimetre densities. Values are typical engineering ranges, not brand-specific product claims."
+          ]
+        },
+        {
+          "heading": "Zero affiliation",
+          "paragraphs": [
+            "STLACCESS is not affiliated with any printer, slicer, game or material manufacturer. We publish methods and formulae, not product reviews or rankings."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Human baseline",
+          "value": "175 cm"
+        },
+        {
+          "label": "Unit rule",
+          "value": "Fix units first"
+        },
+        {
+          "label": "Content",
+          "value": "Methods only"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Scale factor",
+          "expression": "target height / measured height",
+          "note": "Use the same reference point for both measurements."
+        }
+      ],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/privacy/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "core",
+      "title": "Zero-Upload Local Browser Processing Policy",
+      "h1": "Privacy: your files never leave the browser",
+      "description": "STLACCESS processes STL files in browser memory. There is no upload endpoint, no account and no retained geometry.",
+      "lede": "The simplest privacy guarantee is architectural: there is no server path for a file to travel through.",
+      "cta": {
+        "label": "Open the STL inspector",
+        "href": "/tools/stl-inspector/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [],
+      "sections": [
+        {
+          "heading": "What happens when you open a file",
+          "paragraphs": [
+            "The file picker hands a local File object to JavaScript. The inspector reads bytes, builds geometry in memory and draws it on a canvas. Closing or refreshing the page discards everything.",
+            "No analytics payload contains file names, geometry, bounding boxes or derived measurements."
+          ]
+        },
+        {
+          "heading": "What is stored",
+          "paragraphs": [
+            "Only optional interface preferences may be kept in local storage on your device. Nothing is written to a remote database and no cookies are used for tracking.",
+            "Because there is no upload, there is no retention window, no sharing link and no file history to delete."
+          ]
+        },
+        {
+          "heading": "Offline behaviour",
+          "paragraphs": [
+            "Once the page and its local scripts are cached, the tools keep working without a network connection. That is a deliberate design constraint, not a fallback mode."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Upload endpoint",
+          "value": "None"
+        },
+        {
+          "label": "Accounts",
+          "value": "None"
+        },
+        {
+          "label": "Tracking cookies",
+          "value": "None"
+        }
+      ],
+      "formulas": [],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/tools/",
+      "template": "hub",
+      "phase": 1,
+      "pillar": "tools",
+      "title": "Local 3D Printing Tools & Calculators",
+      "h1": "Local tools for 3D printing math",
+      "description": "Six browser utilities for STL inspection, scale conversion, filament cost, resin compensation, layer angle and calibration geometry.",
+      "lede": "Pick a utility. Each one runs locally, exposes its formula and links to the guide that explains the assumptions.",
+      "cta": {
+        "label": "Open the STL inspector",
+        "href": "/tools/stl-inspector/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [
+        "/3d-math"
+      ],
+      "sections": [
+        {
+          "heading": "Built for pre-flight checks",
+          "paragraphs": [
+            "These tools answer narrow questions quickly: how tall is this mesh, what slicer percentage converts 32 mm to 28 mm, how much does a print cost, and what angle keeps fine detail readable."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Utilities",
+          "value": "6"
+        },
+        {
+          "label": "Uploads",
+          "value": "None"
+        },
+        {
+          "label": "Math",
+          "value": "Visible"
+        }
+      ],
+      "formulas": [],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/tools/stl-inspector/",
+      "template": "inspector",
+      "phase": 1,
+      "pillar": "tools",
+      "title": "STL Viewer, Dimension Fixer & Printability Inspector",
+      "h1": "Deep STL diagnostics: volume, watertight and thin walls",
+      "description": "A dedicated local STL workspace for mesh volume, watertight checks, thin-wall detection and unit-error diagnosis.",
+      "lede": "Go beyond a quick look: measure a mesh, inspect triangle topology and decide whether a file is ready for slicing.",
+      "cta": {
+        "label": "Load an STL to inspect",
+        "href": "/tools/stl-inspector/#inspector"
+      },
+      "diagram": "/diagrams/stl-unit-scaling-10x.svg",
+      "related": [
+        "/mesh/how-to-open-inspect-stl-files/",
+        "/mesh/fix-slicer-scaling-and-unit-errors/",
+        "/mesh/upscaling-detail-and-polygon-limits/",
+        "/scale/how-to-measure-miniature-scale/"
+      ],
+      "legacy": [
+        "/stl-viewer/",
+        "/tools/stl-viewer",
+        "/stl-scale-inspector/",
+        "/stl-printability-checker/",
+        "/tools/3d-scale-visualizer",
+        "/tools/miniature-scale-identifier"
+      ],
+      "sections": [
+        {
+          "heading": "What the workspace reports",
+          "paragraphs": [
+            "Bounding-box width, depth and height in millimetres after unit correction, triangle count, approximate solid volume, open-edge count and an estimate of the thinnest walls.",
+            "The viewer is a diagnostic aid, not a slicer. It tells you whether geometry is plausible before you spend time on a print."
+          ],
+          "items": [
+            "Dimension and unit sanity check.",
+            "Watertight / open-edge summary.",
+            "Thin-wall and coarse-facet warnings."
+          ]
+        },
+        {
+          "heading": "Distinct from the homepage",
+          "paragraphs": [
+            "The homepage is the all-in-one landing and quick inspector. This page is the deep diagnostics workspace with a dedicated layout and a different title for search clarity."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Input",
+          "value": "STL (ASCII or binary)"
+        },
+        {
+          "label": "Output",
+          "value": "On-screen diagnostics"
+        },
+        {
+          "label": "Upload",
+          "value": "None"
+        }
+      ],
+      "formulas": [],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/tools/scale-converter/",
+      "template": "calculator",
+      "phase": 1,
+      "pillar": "tools",
+      "title": "Tabletop Scale Percentage & Real-World Converter",
+      "h1": "Convert tabletop scales and real-world sizes",
+      "description": "Convert 28 mm, 32 mm, 15 mm and 1:N scales with exact slicer percentages, plus real-world dimensions to millimetres.",
+      "lede": "Enter a source and target scale to get the percentage to type into a slicer. Switch to real-world mode for doors, figures and terrain.",
+      "cta": {
+        "label": "Read the 32 mm to 28 mm guide",
+        "href": "/scale/32mm-to-28mm-conversion/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [
+        "/calculator/slicer-percentage-calculator",
+        "/tools/slicer-percentage-calculator",
+        "/archive/3d-math/slicer-percentage-calculator/",
+        "/tools/real-world-scale-converter"
+      ],
+      "sections": [
+        {
+          "heading": "How the percentage is derived",
+          "paragraphs": [
+            "A slicer scales linearly, so the required percentage is simply target size divided by current size. A 32 mm figure resized to 28 mm needs 28 / 32 = 87.5%.",
+            "Use the same measurement reference on both sides. Mixing eye-level and top-of-head measurements is the most common source of a wrong result."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "32 to 28 mm",
+          "value": "87.5%"
+        },
+        {
+          "label": "28 to 32 mm",
+          "value": "114.3%"
+        },
+        {
+          "label": "15 to 28 mm",
+          "value": "186.7%"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Slicer percentage",
+          "expression": "(target size / current size) × 100",
+          "note": ""
+        },
+        {
+          "name": "1:N to mm",
+          "expression": "1750 mm / N",
+          "note": "175 cm baseline figure."
+        }
+      ],
+      "calculator": "scale",
+      "hub": null
+    },
+    {
+      "path": "/tools/filament-calculator/",
+      "template": "calculator",
+      "phase": 1,
+      "pillar": "tools",
+      "title": "Filament Volume, Weight & Spool Cost Calculator",
+      "h1": "Turn modelled volume into grams and cost",
+      "description": "Convert mm³, cm³ or in³ of material into grams using polymer density, then estimate spool cost from a known spool weight.",
+      "lede": "Paste a volume from your slicer or inspector, choose a polymer density and see weight, length used and cost per print.",
+      "cta": {
+        "label": "Read the polymer density guide",
+        "href": "/fdm/polymer-and-moisture-guide/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [
+        "/3d-math/filament-density-calculator",
+        "/tools/filament-density-calculator",
+        "/tools/filament-cost-calculator"
+      ],
+      "sections": [
+        {
+          "heading": "Volume to mass",
+          "paragraphs": [
+            "One cubic centimetre of water is one gram; polymers are lighter or heavier depending on their density. Multiply volume in cubic centimetres by density in grams per cubic centimetre.",
+            "A cubic inch is 16.387 cm³. Convert units first, then apply density, then apply infill as a fraction of the modelled volume."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "PLA",
+          "value": "1.24 g/cm³"
+        },
+        {
+          "label": "PETG",
+          "value": "1.27 g/cm³"
+        },
+        {
+          "label": "ABS",
+          "value": "1.04 g/cm³"
+        },
+        {
+          "label": "TPU",
+          "value": "1.21 g/cm³"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Mass",
+          "expression": "volume (cm³) × density (g/cm³) × infill",
+          "note": ""
+        },
+        {
+          "name": "Cost",
+          "expression": "mass / spool weight × spool price",
+          "note": ""
+        }
+      ],
+      "calculator": "filament",
+      "hub": null
+    },
+    {
+      "path": "/tools/resin-shrinkage-calculator/",
+      "template": "calculator",
+      "phase": 1,
+      "pillar": "tools",
+      "title": "Resin Shrinkage Compensation & Tolerance Calculator",
+      "h1": "Compensate photopolymer cure shrinkage",
+      "description": "Calculate a compensation factor for photopolymer shrinkage and size inner bores for a reliable pin fit.",
+      "lede": "Enter a measured shrinkage percentage to get the slicer scale factor, or size a hole so the finished bore hits your target.",
+      "cta": {
+        "label": "Read the shrinkage guide",
+        "href": "/mesh/resin-shrinkage-and-tolerances/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [
+        "/3d-math/resin-shrinkage-compensation-calculator"
+      ],
+      "sections": [
+        {
+          "heading": "Compensating a shrink",
+          "paragraphs": [
+            "If a material shrinks by s, the printed size is (1 − s) times the modelled size. To land on a target, scale the model by 1 divided by (1 − s).",
+            "A 1% shrink needs a factor of about 1.0101, not 1.01 exactly. Small differences matter on tight pin joints."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Typical range",
+          "value": "0.5–2%"
+        },
+        {
+          "label": "Method",
+          "value": "1 / (1 − s)"
+        },
+        {
+          "label": "Fit target",
+          "value": "Measured, not guessed"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Compensation factor",
+          "expression": "1 / (1 − shrinkage)",
+          "note": ""
+        },
+        {
+          "name": "Modelled bore",
+          "expression": "target bore × (1 / (1 − shrinkage))",
+          "note": ""
+        }
+      ],
+      "calculator": "shrinkage",
+      "hub": null
+    },
+    {
+      "path": "/tools/layer-angle-calculator/",
+      "template": "calculator",
+      "phase": 1,
+      "pillar": "tools",
+      "title": "Layer Height & Overhang Tilt Angle Calculator",
+      "h1": "Find layer height and safe tilt angles",
+      "description": "Estimate visible layer steps, overhang limits and a 30–45° tilt for fine-detail filament prints.",
+      "lede": "Compare 0.2 mm and 0.4 mm layer heights and see how model tilt spreads layer lines across a curved surface.",
+      "cta": {
+        "label": "Read the miniature printing guide",
+        "href": "/fdm/miniature-printing-guide/"
+      },
+      "diagram": "/diagrams/fdm-tilt-orientation-45deg.svg",
+      "related": [],
+      "legacy": [
+        "/3d-math/layer-resolution-angle-calculator",
+        "/archive/3d-math/layer-resolution-angle-calculator/"
+      ],
+      "sections": [
+        {
+          "heading": "Why tilt matters",
+          "paragraphs": [
+            "Layer lines follow horizontal planes. Tilting a miniature 30–45° moves those planes away from the face you want to read, trading a little support cleanup for smoother-looking detail.",
+            "An overhang beyond roughly 45° from vertical usually needs support unless the wall generator can bridge it."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Fine layers",
+          "value": "0.2 mm"
+        },
+        {
+          "label": "Standard layers",
+          "value": "0.4 mm"
+        },
+        {
+          "label": "Safe tilt",
+          "value": "30–45°"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Layer count",
+          "expression": "model height / layer height",
+          "note": ""
+        },
+        {
+          "name": "Step height",
+          "expression": "layer height",
+          "note": "Vertical distance between adjacent layer planes."
+        }
+      ],
+      "calculator": "layer",
+      "hub": null
+    },
+    {
+      "path": "/tools/calibration-stl-generator/",
+      "template": "calculator",
+      "phase": 1,
+      "pillar": "tools",
+      "title": "Parametric Calibration STL Gauge & Base Generator",
+      "h1": "Generate a local calibration STL",
+      "description": "Build a parametric height bar and base disc as a downloadable ASCII STL, entirely in the browser.",
+      "lede": "Set a base diameter, step heights and a label-free gauge pattern, then save the generated STL for your own measurement checks.",
+      "cta": {
+        "label": "Learn to measure scale",
+        "href": "/scale/how-to-measure-miniature-scale/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [
+        "/3d-math/reference-bar-generator",
+        "/tools/reference-bar-generator"
+      ],
+      "sections": [
+        {
+          "heading": "What the generator makes",
+          "paragraphs": [
+            "A simple watertight stack of boxes and a cylindrical base written as ASCII STL triangles. Heights are exact millimetres so you can verify caliper and slicer readings.",
+            "No geometry is sent anywhere. The file is assembled as a local blob and offered as a download."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Output",
+          "value": "ASCII STL"
+        },
+        {
+          "label": "Units",
+          "value": "Millimetres"
+        },
+        {
+          "label": "Upload",
+          "value": "None"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Step position",
+          "expression": "cumulative height of previous steps",
+          "note": ""
+        },
+        {
+          "name": "Box volume",
+          "expression": "width × depth × height",
+          "note": ""
+        }
+      ],
+      "calculator": "calibration",
+      "hub": null
+    },
+    {
+      "path": "/scale/",
+      "template": "hub",
+      "phase": 1,
+      "pillar": "scale",
+      "title": "Tabletop & Model Scale Standards",
+      "h1": "Scale standards and conversion guides",
+      "description": "A reference hub for 6 mm to 75 mm miniatures, 1:N ratios, real-world conversions and honest measurement practice.",
+      "lede": "Choose a scale class or a conversion guide. Every guide deep-links to the calculator that performs the math.",
+      "cta": {
+        "label": "Convert a scale",
+        "href": "/tools/scale-converter/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [],
+      "sections": [
+        {
+          "heading": "One baseline, fewer arguments",
+          "paragraphs": [
+            "Scale names are conventions. This hub states the measurement point and the baseline used for each conversion so you can reproduce the number rather than memorise it."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Range",
+          "value": "6–75 mm"
+        },
+        {
+          "label": "Baseline",
+          "value": "175 cm"
+        },
+        {
+          "label": "Guides",
+          "value": "13"
+        }
+      ],
+      "formulas": [],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/scale/miniature-size-chart/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "scale",
+      "title": "Miniature Size & Scale Ratio Chart (6mm to 75mm)",
+      "h1": "Miniature sizes from 6 mm to 75 mm",
+      "description": "A complete miniature size chart mapping 6 mm to 75 mm classes to ratios, human heights and typical basing.",
+      "lede": "Read a scale label as a class, then check it against a measured height and a ratio before you buy or print.",
+      "cta": {
+        "label": "Open the matching converter",
+        "href": "/tools/stl-inspector/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [
+        "/miniature-size-chart",
+        "/archive/miniature-size-chart/",
+        "/reference",
+        "/faq"
+      ],
+      "sections": [
+        {
+          "heading": "How to read the chart",
+          "paragraphs": [
+            "A 6 mm class is a mass-battle figure measured to eye level; a 28 mm class is a heroic tabletop figure; a 75 mm class is a large display piece. The same nominal height can map to different ratios depending on the measurement point.",
+            "Use the chart for a first estimate, then measure the actual model with the inspector. Manufacturers and designers are not required to follow a single convention."
+          ]
+        },
+        {
+          "heading": "Eye level versus top of head",
+          "paragraphs": [
+            "Eye-level figures measure shorter than top-of-head figures at the same ratio. Record which point you used in every note so conversions stay consistent."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "6 mm",
+          "value": "1:300 class"
+        },
+        {
+          "label": "28 mm",
+          "value": "1:56–1:62 class"
+        },
+        {
+          "label": "32 mm",
+          "value": "1:50 class"
+        },
+        {
+          "label": "75 mm",
+          "value": "Display class"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Ratio",
+          "expression": "1750 mm / measured height in mm",
+          "note": ""
+        }
+      ],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/scale/tabletop-rpg-scale-guide/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "scale",
+      "title": "25.4mm Grid Tabletop RPG Scale & Base Size Guide",
+      "h1": "RPG scale on a 1-inch grid",
+      "description": "How a 25.4 mm grid maps to miniature height, base diameter and creature footprint for tabletop role-playing.",
+      "lede": "A grid square is a fixed 25.4 mm. Miniature height and base size are separate choices that should be stated explicitly.",
+      "cta": {
+        "label": "Open the matching converter",
+        "href": "/tools/scale-converter/?from=28mm&to=32mm"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [
+        "/guides/dnd-miniature-scale-guide",
+        "/guides/classic-fantasy-rpg-miniature-scale-guide",
+        "/archive/guides/classic-fantasy-rpg-miniature-scale-guide/"
+      ],
+      "sections": [
+        {
+          "heading": "Grid, height and base are three things",
+          "paragraphs": [
+            "The 25.4 mm square defines movement distance. A medium creature is usually represented by a 25 mm base, while a large creature uses a larger footprint. Height classes such as 28 mm and 32 mm are independent of the grid.",
+            "When printing terrain, size doorways from the grid first, then check that a figure of your chosen class actually clears the opening."
+          ]
+        },
+        {
+          "heading": "Practical basing",
+          "paragraphs": [
+            "Keep base thickness consistent within a warband or encounter so silhouettes read clearly. Square and round bases can share the same diameter-equivalent footprint if you state the convention."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Grid square",
+          "value": "25.4 mm"
+        },
+        {
+          "label": "Medium base",
+          "value": "25 mm"
+        },
+        {
+          "label": "Large base",
+          "value": "50 mm"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Grid to scale",
+          "expression": "25.4 mm per square",
+          "note": ""
+        }
+      ],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/scale/32mm-to-28mm-conversion/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "scale",
+      "title": "32mm to 28mm Scale Conversion (87.5% Slicer Guide)",
+      "h1": "Convert 32 mm miniatures to 28 mm",
+      "description": "The exact 87.5% slicer factor for converting 32 mm scale to 28 mm, with measurement and unit caveats.",
+      "lede": "Set your slicer to 87.5% when moving a correctly sized 32 mm model to a 28 mm class.",
+      "cta": {
+        "label": "Open the matching converter",
+        "href": "/tools/scale-converter/?from=32mm&to=28mm"
+      },
+      "diagram": "/diagrams/32mm-vs-28mm-eye-level.svg",
+      "related": [],
+      "legacy": [
+        "/guides/32mm-to-28mm-scale-conversion",
+        "/archive/guides/32mm-to-28mm-scale-conversion/",
+        "/reference/32mm-to-28mm"
+      ],
+      "sections": [
+        {
+          "heading": "The arithmetic",
+          "paragraphs": [
+            "28 divided by 32 is 0.875. A model that measures 32 mm at your chosen reference point becomes 28 mm at that same point after an 87.5% scale.",
+            "Check units first. If the model is ten times too small or large, a cm-to-mm mismatch is more likely than a scale-class problem."
+          ]
+        },
+        {
+          "heading": "After scaling",
+          "paragraphs": [
+            "Bases and pin holes shrink too. If a figure must fit an existing base or socket, scale those features separately or design the socket with a clearance allowance."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Factor",
+          "value": "87.5%"
+        },
+        {
+          "label": "Formula",
+          "value": "28 / 32"
+        },
+        {
+          "label": "Check",
+          "value": "Same reference point"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Slicer scale",
+          "expression": "28 / 32 × 100 = 87.5%",
+          "note": ""
+        }
+      ],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/scale/28mm-to-32mm-conversion/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "scale",
+      "title": "28mm to 32mm Scale Conversion (114.3% Slicer Guide)",
+      "h1": "Convert 28 mm miniatures to 32 mm",
+      "description": "The 114.3% slicer factor for moving 28 mm models to 32 mm, including clearance and base-size notes.",
+      "lede": "Set your slicer to about 114.3% when moving a correctly sized 28 mm model into a 32 mm class.",
+      "cta": {
+        "label": "Open the matching converter",
+        "href": "/tools/scale-converter/?from=28mm&to=32mm"
+      },
+      "diagram": "/diagrams/32mm-vs-28mm-eye-level.svg",
+      "related": [],
+      "legacy": [
+        "/guides/28mm-to-32mm-scale-conversion",
+        "/archive/guides/28mm-to-32mm-scale-conversion/"
+      ],
+      "sections": [
+        {
+          "heading": "The arithmetic",
+          "paragraphs": [
+            "32 divided by 28 is 1.142857, so the slicer percentage is roughly 114.3%. Rounded input changes the result by a few hundredths of a millimetre on a miniature.",
+            "If the original model was eye-level measured, keep using eye level after scaling. Switching reference points halfway through creates a visible mismatch."
+          ]
+        },
+        {
+          "heading": "Fit and clearance",
+          "paragraphs": [
+            "Upscaling enlarges pins and sockets together. If a joint becomes tight, shave the male pin rather than resizing the whole figure again."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Factor",
+          "value": "114.3%"
+        },
+        {
+          "label": "Formula",
+          "value": "32 / 28"
+        },
+        {
+          "label": "Rounding",
+          "value": "Keep 3 significant figures"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Slicer scale",
+          "expression": "32 / 28 × 100 ≈ 114.3%",
+          "note": ""
+        }
+      ],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/scale/real-world-to-28mm/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "scale",
+      "title": "Real-World Dimensions in 28mm Scale (1:56)",
+      "h1": "Real-world objects at 28 mm scale",
+      "description": "Convert human heights, doorways and furniture into 28 mm scale using a 175 cm baseline and a 1:56 working ratio.",
+      "lede": "Divide a real dimension by 56 to get a 28 mm-class model dimension, then verify against a printed calibration bar.",
+      "cta": {
+        "label": "Open the matching converter",
+        "href": "/tools/scale-converter/?mode=real&to=28mm"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [
+        "/guides/real-world-objects-to-28mm",
+        "/archive/guides/real-world-objects-to-28mm/"
+      ],
+      "sections": [
+        {
+          "heading": "Using the ratio",
+          "paragraphs": [
+            "With a 175 cm baseline, a 1:56 working ratio gives about 31.25 mm for a full-height human. Heroic 28 mm figures often measure closer to 28 mm at eye level, so decide which reference point applies before scaling terrain.",
+            "A 210 cm doorway becomes about 37.5 mm at 1:56. Round only at the end of the calculation."
+          ]
+        },
+        {
+          "heading": "Terrain consistency",
+          "paragraphs": [
+            "Doors, wall heights and stairs should share the same ratio as the figures that use them. Mixing a 1:48 door with a 28 mm figure produces a visibly oversized entrance."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Working ratio",
+          "value": "1:56"
+        },
+        {
+          "label": "Human",
+          "value": "≈31.25 mm full height"
+        },
+        {
+          "label": "210 cm door",
+          "value": "≈37.5 mm"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Model size",
+          "expression": "real mm / 56",
+          "note": ""
+        }
+      ],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/scale/real-world-to-32mm/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "scale",
+      "title": "Real-World Dimensions in 32mm Scale (1:50)",
+      "h1": "Real-world objects at 32 mm scale",
+      "description": "Convert real dimensions into 32 mm scale with a 1:50 working ratio and a repeatable measurement routine.",
+      "lede": "A 1:50 working ratio turns a 175 cm human into 35 mm, so check whether your 32 mm class is eye-level or full-height measured.",
+      "cta": {
+        "label": "Open the matching converter",
+        "href": "/tools/scale-converter/?mode=real&to=32mm"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [
+        "/guides/real-world-objects-to-32mm",
+        "/archive/guides/real-world-objects-to-32mm/"
+      ],
+      "sections": [
+        {
+          "heading": "Using the ratio",
+          "paragraphs": [
+            "Divide real millimetres by 50. A 210 cm doorway becomes 42 mm, and a 75 cm table becomes 15 mm. Those are model dimensions before any artistic exaggeration.",
+            "The 32 mm label is a class, not a strict ratio. Record the reference point so later conversions remain reproducible."
+          ]
+        },
+        {
+          "heading": "Architecture and props",
+          "paragraphs": [
+            "Keep a single ratio for a whole terrain set. If a door is deliberately oversized for playability, note it as a game convention rather than a scale error."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Working ratio",
+          "value": "1:50"
+        },
+        {
+          "label": "Human",
+          "value": "35 mm full height"
+        },
+        {
+          "label": "210 cm door",
+          "value": "42 mm"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Model size",
+          "expression": "real mm / 50",
+          "note": ""
+        }
+      ],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/scale/48-scale-skirmish-miniatures/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "scale",
+      "title": "1:48 Scale (35mm) Sci-Fi Skirmish Miniature Standards",
+      "h1": "1:48 scale skirmish miniatures",
+      "description": "How a 1:48 ratio relates to roughly 36 mm figures and how to convert those models into 28 mm classes.",
+      "lede": "A 1:48 figure is about 36.5 mm tall at the 175 cm baseline. Converting to 28 mm needs roughly 76.8%.",
+      "cta": {
+        "label": "Open the matching converter",
+        "href": "/tools/scale-converter/?from=48&to=28mm"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [
+        "/guides/star-wars-legion-scale-guide"
+      ],
+      "sections": [
+        {
+          "heading": "The ratio",
+          "paragraphs": [
+            "1:48 means one unit on the model equals 48 units in reality. With a 175 cm baseline, a full-height figure is about 36.5 mm, usually rounded into the 35 mm class.",
+            "To bring that figure into a 28 mm class, multiply by 28 / 36.5, which is about 76.8%. State whether 28 mm refers to eye level before applying it."
+          ]
+        },
+        {
+          "heading": "Bases and tokens",
+          "paragraphs": [
+            "Skirmish systems often define base size separately from figure height. Scale the miniature and the base independently if the base must match an existing footprint."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Ratio",
+          "value": "1:48"
+        },
+        {
+          "label": "Figure",
+          "value": "≈36.5 mm"
+        },
+        {
+          "label": "To 28 mm",
+          "value": "≈76.8%"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Figure height",
+          "expression": "1750 / 48 ≈ 36.5 mm",
+          "note": ""
+        },
+        {
+          "name": "Conversion",
+          "expression": "28 / 36.5 ≈ 0.768",
+          "note": ""
+        }
+      ],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/scale/56-scale-historical-wargaming/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "scale",
+      "title": "1:56 (28mm) vs 1:48 & 1:35 Historical Scale Conversions",
+      "h1": "Compare 1:56, 1:48 and 1:35 scales",
+      "description": "The math behind common historical wargaming ratios and how to move a model between them without guesswork.",
+      "lede": "A smaller denominator means a larger figure. Moving 1:56 to 1:35 multiplies size by 1.6.",
+      "cta": {
+        "label": "Open the matching converter",
+        "href": "/tools/scale-converter/?from=1:56&to=1:35"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [
+        "/games/bolt-action",
+        "/reference/1-56-to-1-35",
+        "/reference/28mm-to-1-35"
+      ],
+      "sections": [
+        {
+          "heading": "Ratio order",
+          "paragraphs": [
+            "1:35 figures are larger than 1:48, which are larger than 1:56. Conversion factors come from the denominators: 56 / 35 = 1.6 and 56 / 48 ≈ 1.167.",
+            "Going the other way, divide by the same factor. Always apply the factor to a measured height, not to a marketing label."
+          ]
+        },
+        {
+          "heading": "Vehicles and figures",
+          "paragraphs": [
+            "Vehicle scale and figure scale are often chosen independently to make a table read well. Decide whether you are preserving ratio accuracy or visual compatibility and say which one you chose."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "1:56 to 1:35",
+          "value": "160%"
+        },
+        {
+          "label": "1:56 to 1:48",
+          "value": "≈116.7%"
+        },
+        {
+          "label": "Rule",
+          "value": "old denominator / new denominator"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Conversion factor",
+          "expression": "old denominator / new denominator",
+          "note": ""
+        }
+      ],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/scale/epic-scale-6mm-8mm-miniatures/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "scale",
+      "title": "6mm & 8mm Epic Mass-Battle Miniature Scale Guide",
+      "h1": "6 mm and 8 mm epic scale explained",
+      "description": "Epic mass-battle classes at 6 mm and 8 mm, their approximate 1:300 and 1:200 ratios, and how to downscale from 28 mm.",
+      "lede": "Epic classes prioritise formation reads over individual detail. Downscale from 28 mm by about 21.4% for a 6 mm figure.",
+      "cta": {
+        "label": "Open the matching converter",
+        "href": "/tools/scale-converter/?from=28mm&to=6mm"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [
+        "/games/legions-imperialis"
+      ],
+      "sections": [
+        {
+          "heading": "Ratios and silhouettes",
+          "paragraphs": [
+            "A 6 mm figure is roughly 1:300 and an 8 mm figure roughly 1:200. At these sizes, base width and unit spacing communicate more than facial or equipment detail.",
+            "Scaling a detailed 28 mm model down to 6 mm usually produces a noisy silhouette; purpose-made epic geometry with simplified features reads better."
+          ]
+        },
+        {
+          "heading": "Terrain at epic scale",
+          "paragraphs": [
+            "Building heights should follow the same ratio as the figures. A 3 m wall becomes about 10 mm at 1:300, so thin-wall settings in the slicer matter more than surface texture."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "6 mm",
+          "value": "≈1:300"
+        },
+        {
+          "label": "8 mm",
+          "value": "≈1:200"
+        },
+        {
+          "label": "28 to 6 mm",
+          "value": "≈21.4%"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Figure height",
+          "expression": "1750 / N",
+          "note": ""
+        }
+      ],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/scale/how-to-measure-miniature-scale/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "scale",
+      "title": "How to Measure Miniature Scale (Eye-Level vs 175cm Baseline)",
+      "h1": "Measure miniature scale correctly",
+      "description": "A measurement routine for eye-level versus top-of-head heights using a 175 cm baseline and printable calibration bars.",
+      "lede": "Choose a reference point, measure a known figure, and record both numbers before converting anything.",
+      "cta": {
+        "label": "Open the matching converter",
+        "href": "/tools/calibration-stl-generator/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [
+        "/guides/how-to-measure-miniature-scale",
+        "/archive/guides/how-to-measure-miniature-scale/",
+        "/guides/175cm-baseline"
+      ],
+      "sections": [
+        {
+          "heading": "Pick the reference point",
+          "paragraphs": [
+            "Eye level and top of head differ by a few millimetres on a heroic miniature. Measure to the same point on the source and target figure, and write that choice into your notes.",
+            "Use calipers rather than a ruler, and measure the tallest intact point rather than a base, weapon tip or hair spike."
+          ]
+        },
+        {
+          "heading": "Verify with a calibration bar",
+          "paragraphs": [
+            "Generate a local calibration STL with exact millimetre steps, print it with the same settings and compare your caliper reading. This catches slicer unit mistakes before they reach a miniature."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Baseline",
+          "value": "175 cm"
+        },
+        {
+          "label": "Tool",
+          "value": "Calipers"
+        },
+        {
+          "label": "Verify",
+          "value": "Printed bar"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Ratio",
+          "expression": "1750 / measured height",
+          "note": ""
+        },
+        {
+          "name": "Percent error",
+          "expression": "(measured − expected) / expected × 100",
+          "note": ""
+        }
+      ],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/scale/15mm-to-28mm-conversion/",
+      "template": "guide",
+      "phase": 2,
+      "pillar": "scale",
+      "title": "15mm to 28mm & 32mm Scale Conversion Guide",
+      "h1": "Convert 15 mm figures to 28 mm or 32 mm",
+      "description": "The 186.7% and 213.3% factors for bringing 15 mm figures up to 28 mm and 32 mm classes.",
+      "lede": "Fifteen-millimetre figures need about 186.7% to reach 28 mm and about 213.3% to reach 32 mm.",
+      "cta": {
+        "label": "Open the matching converter",
+        "href": "/tools/scale-converter/?from=15mm&to=28mm"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [],
+      "sections": [
+        {
+          "heading": "The factors",
+          "paragraphs": [
+            "28 / 15 = 1.8667 and 32 / 15 = 2.1333. Because the enlargement is large, surface detail and wall thickness both scale up; check thin features before printing.",
+            "Measure to eye level on both sides. Fifteen-millimetre figures are often measured to top of head, which changes the effective factor."
+          ]
+        },
+        {
+          "heading": "Practical limits",
+          "paragraphs": [
+            "Upscaling does not add lost geometry. If the source model has coarse facets or absent detail, a larger print simply shows those limitations more clearly."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "15 to 28 mm",
+          "value": "186.7%"
+        },
+        {
+          "label": "15 to 32 mm",
+          "value": "213.3%"
+        },
+        {
+          "label": "Watch",
+          "value": "Wall thickness"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Factor",
+          "expression": "target / 15 × 100",
+          "note": ""
+        }
+      ],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/scale/tabletop-terrain-scale-guide/",
+      "template": "guide",
+      "phase": 2,
+      "pillar": "scale",
+      "title": "Tabletop Terrain Floor & Door Scale Guide (28mm, 32mm, 6mm)",
+      "h1": "Size tabletop terrain by scale",
+      "description": "Wall heights, doorways and floor plates for 28 mm, 32 mm and 6 mm epic classes with a consistent ratio.",
+      "lede": "Terrain reads correctly when its doors, floors and figures share one ratio. Here are the working numbers.",
+      "cta": {
+        "label": "Open the matching converter",
+        "href": "/tools/stl-inspector/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [],
+      "sections": [
+        {
+          "heading": "Doors and walls",
+          "paragraphs": [
+            "At a 1:56 working ratio, a 210 cm door is about 37.5 mm; at 1:50 it is 42 mm. At 1:300, the same door is about 7 mm. Use those figures before adding artistic exaggeration.",
+            "Floor thickness should stay thin enough that stacked modules do not change the figure's eye line. Check wall thickness against the printer's minimum feature size."
+          ]
+        },
+        {
+          "heading": "Modular consistency",
+          "paragraphs": [
+            "Lock a grid module size and a figure class first. Every wall, stair and doorway then derives from the same pair of numbers."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "28 mm door",
+          "value": "≈37.5 mm"
+        },
+        {
+          "label": "32 mm door",
+          "value": "42 mm"
+        },
+        {
+          "label": "6 mm door",
+          "value": "≈7 mm"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Terrain size",
+          "expression": "real mm / ratio denominator",
+          "note": ""
+        }
+      ],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/fdm/",
+      "template": "hub",
+      "phase": 1,
+      "pillar": "fdm",
+      "title": "Fine-Detail Filament Printing Architecture",
+      "h1": "Fine-detail filament printing hub",
+      "description": "Layer heights, wall generators, orientation, materials and finishing for small filament-printed models.",
+      "lede": "Everything here is slicer-agnostic and brand-free: parameters are starting points you verify with a calibration print.",
+      "cta": {
+        "label": "Calculate layer & tilt angle",
+        "href": "/tools/layer-angle-calculator/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [
+        "/fdm",
+        "/archive/fdm/",
+        "/learn/fdm",
+        "/fdm/what-is-fdm-3d-printing-guide"
+      ],
+      "sections": [
+        {
+          "heading": "A system, not a profile",
+          "paragraphs": [
+            "Fine detail depends on nozzle size, layer height, wall generation, orientation and material condition at the same time. Change one variable at a time and keep notes."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Fine layer",
+          "value": "0.2 mm"
+        },
+        {
+          "label": "Tilt",
+          "value": "30–45°"
+        },
+        {
+          "label": "Brands",
+          "value": "None"
+        }
+      ],
+      "formulas": [],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/fdm/miniature-printing-guide/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "fdm",
+      "title": "FDM Miniature Printing Guide (0.2mm & 0.4mm Nozzles)",
+      "h1": "Print 28 mm and 32 mm miniatures on filament",
+      "description": "A brand-free guide to printing tabletop miniatures with 0.2 mm and 0.4 mm layer heights, supports and orientation.",
+      "lede": "Small layer heights reveal detail; orientation decides where the layer lines land. Tune both together.",
+      "cta": {
+        "label": "Open the matching tool",
+        "href": "/tools/layer-angle-calculator/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [
+        "/guides/fdm-miniature-printing-guide",
+        "/archive/guides/fdm-miniature-printing-guide/"
+      ],
+      "sections": [
+        {
+          "heading": "Layer height and nozzle size",
+          "paragraphs": [
+            "A 0.4 mm nozzle with a 0.2 mm layer is a practical starting point for 28–32 mm figures. A 0.2 mm nozzle can resolve finer facial features but needs slower speeds and stricter moisture control.",
+            "Layer height should be a sensible fraction of nozzle diameter. Very low heights with a large nozzle gain little detail and increase print time sharply."
+          ]
+        },
+        {
+          "heading": "Supports and cleanup",
+          "paragraphs": [
+            "Place supports where they touch flat or hidden areas. A tilted figure often needs fewer visible contact marks than an upright one."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Standard",
+          "value": "0.4 mm nozzle / 0.2 mm layer"
+        },
+        {
+          "label": "Fine",
+          "value": "0.2 mm nozzle"
+        },
+        {
+          "label": "Tilt",
+          "value": "30–45°"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Layer count",
+          "expression": "height / layer height",
+          "note": ""
+        }
+      ],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/fdm/convert-resin-stl-to-fdm/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "fdm",
+      "title": "How to Convert Resin-Designed STLs for FDM Printing",
+      "h1": "Convert pre-supported resin STLs for filament",
+      "description": "A workflow for removing resin-style supports, rebuilding thin features and checking wall widths before filament printing.",
+      "lede": "Resin-oriented meshes often assume very thin walls. Convert the geometry before you think about slicer settings.",
+      "cta": {
+        "label": "Open the matching tool",
+        "href": "/tools/stl-inspector/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [
+        "/guides/resin2fdm-convert-stl-to-fdm-ready",
+        "/archive/guides/resin2fdm-convert-stl-to-fdm-ready/",
+        "/guides/resin2fdm-support-thickness",
+        "/learn/resin-to-fdm"
+      ],
+      "sections": [
+        {
+          "heading": "Inspect before editing",
+          "paragraphs": [
+            "Load the mesh in the local inspector and look for open edges, floating support remnants and wall widths below your nozzle's reliable minimum.",
+            "Remove support nubs on the model side only after you have recorded where they joined. Those spots are common break points under filament printing."
+          ]
+        },
+        {
+          "heading": "Rebuild for extrusion",
+          "paragraphs": [
+            "Thin cape edges, sword tips and antennae need thickness you can actually extrude. Add material rather than relying on a narrower nozzle to save an impossible feature.",
+            "Re-run the inspector after edits and print a small test slice before committing to a long job."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "First step",
+          "value": "Inspect mesh"
+        },
+        {
+          "label": "Risk",
+          "value": "Sub-nozzle walls"
+        },
+        {
+          "label": "Then",
+          "value": "Slice a test"
+        }
+      ],
+      "formulas": [],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/fdm/arachne-vs-classic-wall-generator/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "fdm",
+      "title": "Arachne vs Classic Wall Generator for Miniatures",
+      "h1": "Variable-width vs fixed-width walls",
+      "description": "How variable-width and fixed-width wall generation change surface detail, strength and print time on miniatures.",
+      "lede": "One wall strategy paints with a fixed brush; the other varies width to fill gaps. Both can be right depending on geometry.",
+      "cta": {
+        "label": "Open the matching tool",
+        "href": "/tools/stl-inspector/"
+      },
+      "diagram": "/diagrams/arachne-vs-classic-walls.svg",
+      "related": [],
+      "legacy": [
+        "/guides/arachne-vs-classic-wall-generator-miniatures",
+        "/archive/guides/arachne-vs-classic-wall-generator-miniatures/"
+      ],
+      "sections": [
+        {
+          "heading": "Fixed width",
+          "paragraphs": [
+            "Classic wall generation keeps every perimeter at one width derived from the nozzle. Gaps that do not fit a whole wall are filled with infill, which can leave faint surface texture.",
+            "The result is predictable and easy to reason about for straight walls and boxes."
+          ]
+        },
+        {
+          "heading": "Variable width",
+          "paragraphs": [
+            "Variable-width walls widen or narrow slightly to fill gaps, improving surface finish on curved miniature geometry and reducing tiny infill islands.",
+            "Inspect the model first: if thin walls are below the minimum extrudable width, no wall generator can recover them."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Fixed width",
+          "value": "Predictable perimeters"
+        },
+        {
+          "label": "Variable width",
+          "value": "Fills gaps"
+        },
+        {
+          "label": "Limit",
+          "value": "Minimum extrusion width"
+        }
+      ],
+      "formulas": [],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/fdm/filament-vs-resin-engineering/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "fdm",
+      "title": "FDM vs Resin Printing for Miniatures: Engineering Comparison",
+      "h1": "Filament vs resin for miniatures",
+      "description": "An engineering matrix comparing resolution, impact resistance, safety and workflow for filament and photopolymer printing.",
+      "lede": "Neither technology wins outright. Compare the constraints that matter for the part you are making.",
+      "cta": {
+        "label": "Open the matching tool",
+        "href": "/tools/filament-calculator/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [
+        "/guides/fdm-vs-resin-miniatures",
+        "/archive/guides/fdm-vs-resin-miniatures/",
+        "/fdm/best-fdm-printer-miniatures-and-terrain"
+      ],
+      "sections": [
+        {
+          "heading": "Resolution and surface",
+          "paragraphs": [
+            "Photopolymer systems resolve very fine surface detail because they cure an entire layer at once. Filament prints are limited by nozzle diameter and layer height, but orientation can move layer lines away from the viewing face.",
+            "For large terrain, filament's lower material cost and tougher parts often matter more than micro-detail."
+          ]
+        },
+        {
+          "heading": "Safety and workflow",
+          "paragraphs": [
+            "Resin work needs gloves, ventilation and a dedicated wash and cure area. Filament work is drier and simpler but still benefits from enclosed printing and moisture control.",
+            "Use the filament calculator to compare material cost, and the inspector to check a mesh before either process."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Resin",
+          "value": "Fine surface detail"
+        },
+        {
+          "label": "Filament",
+          "value": "Tough, low-waste"
+        },
+        {
+          "label": "Decision",
+          "value": "Part-dependent"
+        }
+      ],
+      "formulas": [],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/fdm/fine-nozzle-slicer-parameters/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "fdm",
+      "title": "Universal 0.2mm & 0.4mm Nozzle Miniature Slicer Parameters",
+      "h1": "Slicer parameter baselines for fine nozzles",
+      "description": "Slicer-agnostic starting values for 0.2 mm and 0.4 mm nozzles, including speeds, temperatures and wall widths.",
+      "lede": "These are starting points, not universal profiles. Verify them with a calibration print on your own setup.",
+      "cta": {
+        "label": "Open the matching tool",
+        "href": "/tools/layer-angle-calculator/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [
+        "/fdm-printing-profiles",
+        "/archive/fdm-printing-profiles/"
+      ],
+      "sections": [
+        {
+          "heading": "0.4 mm baseline",
+          "paragraphs": [
+            "Use a 0.2 mm layer, three walls, modest print speed and cooling strong enough for small features. Keep minimum wall width near 0.35 mm so fine edges still extrude.",
+            "Slower outer perimeters usually improve surface quality more than changing internal infill settings."
+          ]
+        },
+        {
+          "heading": "0.2 mm baseline",
+          "paragraphs": [
+            "Drop to a 0.1 mm layer, reduce flow and speed further, and dry the material thoroughly. A fine nozzle amplifies moisture problems and clogs.",
+            "Expect substantially longer print times; reserve fine nozzles for figures where the extra detail is visible."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "0.4 mm nozzle",
+          "value": "0.2 mm layer"
+        },
+        {
+          "label": "0.2 mm nozzle",
+          "value": "0.1 mm layer"
+        },
+        {
+          "label": "Walls",
+          "value": "3"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Layer count",
+          "expression": "height / layer height",
+          "note": ""
+        }
+      ],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/fdm/sanding-priming-painting-fdm/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "fdm",
+      "title": "Sanding, Priming & Smoothing FDM Layer Lines",
+      "h1": "Smooth FDM layer lines before painting",
+      "description": "A finishing sequence for filament miniatures: progressive sanding, filler primer, sealing and acrylic paint.",
+      "lede": "Finishing removes layer evidence without erasing sculpt detail. Work progressively and keep surfaces sealed.",
+      "cta": {
+        "label": "Open the matching tool",
+        "href": "/fdm/miniature-printing-guide/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [
+        "/fdm/how-to-sand-and-paint-fdm-prints"
+      ],
+      "sections": [
+        {
+          "heading": "Progressive sanding",
+          "paragraphs": [
+            "Start with a grit that removes layer ridges but does not round fine detail, then step through finer grits. Dry sanding with a light touch keeps dust contained.",
+            "Wash or brush away residue before priming so particles do not become new texture."
+          ]
+        },
+        {
+          "heading": "Primer and paint",
+          "paragraphs": [
+            "A filler primer bridges remaining micro-layers. Apply thin coats, sand lightly between coats, then seal before acrylics so paint does not soak into porous layers."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Method",
+          "value": "Progressive grits"
+        },
+        {
+          "label": "Between coats",
+          "value": "Light sanding"
+        },
+        {
+          "label": "Finish",
+          "value": "Sealed acrylic"
+        }
+      ],
+      "formulas": [],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/fdm/polymer-and-moisture-guide/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "fdm",
+      "title": "Filament Polymer Densities, Properties & Dry Storage Physics",
+      "h1": "Polymer density and moisture basics",
+      "description": "Typical densities, mechanical behaviour and moisture handling for common 3D printing filament polymers.",
+      "lede": "Density drives weight and cost calculations; moisture drives print defects. Both are measurable.",
+      "cta": {
+        "label": "Open the matching tool",
+        "href": "/tools/filament-calculator/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [
+        "/fdm/fdm-3d-printer-filament-guide"
+      ],
+      "sections": [
+        {
+          "heading": "Density table",
+          "paragraphs": [
+            "PLA is around 1.24 g/cm³, PETG around 1.27, ABS around 1.04 and TPU around 1.21. These are engineering ranges for calculation, not product specifications.",
+            "Use the density that matches your material family and record it in your cost notes."
+          ]
+        },
+        {
+          "heading": "Moisture",
+          "paragraphs": [
+            "Absorbed water turns to steam in the hot end, causing bubbles, weak layers and unreliable flow. Dry storage and a measured drying cycle restore consistency.",
+            "Weight before and after drying is a simple way to estimate how much water a spool has picked up."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "PLA",
+          "value": "1.24 g/cm³"
+        },
+        {
+          "label": "PETG",
+          "value": "1.27 g/cm³"
+        },
+        {
+          "label": "ABS",
+          "value": "1.04 g/cm³"
+        },
+        {
+          "label": "TPU",
+          "value": "1.21 g/cm³"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Mass",
+          "expression": "volume × density",
+          "note": ""
+        },
+        {
+          "name": "Water lost",
+          "expression": "wet mass − dry mass",
+          "note": ""
+        }
+      ],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/fdm/print-orientation-and-quality-guide/",
+      "template": "guide",
+      "phase": 2,
+      "pillar": "fdm",
+      "title": "Miniature Tilt Orientation & FDM Print Quality Troubleshooting",
+      "h1": "Orient miniatures to control print defects",
+      "description": "A troubleshooting guide for tilt angle, support placement and common filament print defects on small figures.",
+      "lede": "A 30–45° tilt moves layer lines off visible faces; the right support plan keeps the cleanup manageable.",
+      "cta": {
+        "label": "Open the matching tool",
+        "href": "/tools/layer-angle-calculator/"
+      },
+      "diagram": "/diagrams/fdm-tilt-orientation-45deg.svg",
+      "related": [],
+      "legacy": [],
+      "sections": [
+        {
+          "heading": "Choosing a tilt",
+          "paragraphs": [
+            "Tilt around 30–45° from vertical spreads layer planes across curved surfaces. Too little tilt leaves visible banding; too much increases support area and print time.",
+            "Place the support interface on the least visible side and avoid contact on faces you plan to paint."
+          ]
+        },
+        {
+          "heading": "Reading defects",
+          "paragraphs": [
+            "Rounded fine tips usually mean insufficient cooling or too much speed. Weak layer bonds point to moisture, low temperature or under-extrusion. Stringing is often a retraction and temperature balance issue.",
+            "Change one variable at a time and keep a print log with photos so cause and effect stay visible."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Tilt range",
+          "value": "30–45°"
+        },
+        {
+          "label": "One variable",
+          "value": "Per test print"
+        },
+        {
+          "label": "Record",
+          "value": "Settings and photos"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Step visibility",
+          "expression": "layer height",
+          "note": "Smaller layer height reduces visible stepping."
+        }
+      ],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/mesh/",
+      "template": "hub",
+      "phase": 1,
+      "pillar": "mesh",
+      "title": "STL, 3MF & Pre-Slice Mesh Prep",
+      "h1": "STL and mesh preparation hub",
+      "description": "Guides to opening STL files, fixing unit errors, understanding polygon limits and compensating resin shrinkage.",
+      "lede": "Mesh problems are easier to fix before slicing. Start with the inspector, then follow the relevant guide.",
+      "cta": {
+        "label": "Inspect an STL locally",
+        "href": "/tools/stl-inspector/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [],
+      "sections": [
+        {
+          "heading": "Geometry first",
+          "paragraphs": [
+            "A slicer can only work with the mesh you give it. Units, open edges, wall thickness and polygon density are decided upstream of the slicer."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Formats",
+          "value": "STL / 3MF"
+        },
+        {
+          "label": "First step",
+          "value": "Inspect locally"
+        },
+        {
+          "label": "Upload",
+          "value": "None"
+        }
+      ],
+      "formulas": [],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/mesh/how-to-open-inspect-stl-files/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "mesh",
+      "title": "How to Open & Inspect STL Files Locally in Your Browser",
+      "h1": "Open and inspect an STL locally",
+      "description": "What an STL contains, how to open one without installing software and which checks to run before slicing.",
+      "lede": "An STL is a list of triangles. Reading its dimensions and topology locally tells you whether it is ready to print.",
+      "cta": {
+        "label": "Open the matching tool",
+        "href": "/tools/stl-inspector/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [
+        "/guides/how-to-open-an-stl-file",
+        "/learn/stl-files"
+      ],
+      "sections": [
+        {
+          "heading": "ASCII or binary",
+          "paragraphs": [
+            "ASCII STL stores triangle records as text and is easy to read but large. Binary STL stores the same records compactly with a fixed header and triangle count.",
+            "Neither format stores a reliable unit. Treat all dimensions as millimetres only after you have verified them against a known feature."
+          ]
+        },
+        {
+          "heading": "The checks that matter",
+          "paragraphs": [
+            "Look at bounding-box dimensions, open edges, flipped normals and triangle count. A mesh with open edges may still slice, but it will produce unpredictable walls."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Format",
+          "value": "ASCII or binary STL"
+        },
+        {
+          "label": "Units",
+          "value": "Not stored reliably"
+        },
+        {
+          "label": "Check",
+          "value": "Edges and normals"
+        }
+      ],
+      "formulas": [],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/mesh/fix-slicer-scaling-and-unit-errors/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "mesh",
+      "title": "Fix Slicer Unit Mismatches (10x cm-to-mm & Split-Kit Scaling)",
+      "h1": "Fix 10× and 25.4× unit errors",
+      "description": "Diagnose a model that prints ten times too small or 25.4 times off, and correct units before applying scale factors.",
+      "lede": "A wrong scale is often a wrong unit. Check the 10× and 25.4× signatures first.",
+      "cta": {
+        "label": "Open the matching tool",
+        "href": "/tools/stl-inspector/"
+      },
+      "diagram": "/diagrams/stl-unit-scaling-10x.svg",
+      "related": [],
+      "legacy": [
+        "/guides/chitubox-lychee-scaling-guide",
+        "/archive/guides/chitubox-lychee-scaling-guide/"
+      ],
+      "sections": [
+        {
+          "heading": "The two common signatures",
+          "paragraphs": [
+            "A model ten times too small usually started in centimetres and was interpreted as millimetres. Multiply by 10 to correct it.",
+            "A model off by a factor of 25.4 usually came from inches. Multiply by 25.4 to get millimetres from inches, or divide when going the other way."
+          ]
+        },
+        {
+          "heading": "Split kits and repeated parts",
+          "paragraphs": [
+            "If one part of a kit is wrong and another is correct, the parts were exported with different unit assumptions. Normalise every file to millimetres before assembling or scaling the group."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "cm to mm",
+          "value": "×10"
+        },
+        {
+          "label": "in to mm",
+          "value": "×25.4"
+        },
+        {
+          "label": "Rule",
+          "value": "Units before percentages"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Correct cm file",
+          "expression": "measured mm × 10",
+          "note": ""
+        },
+        {
+          "name": "Correct inch file",
+          "expression": "measured inches × 25.4",
+          "note": ""
+        }
+      ],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/mesh/upscaling-detail-and-polygon-limits/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "mesh",
+      "title": "Upscaling 3D Prints: Polygon Density & Watertight Limits",
+      "h1": "Upscaling and polygon limits",
+      "description": "Why enlarging a mesh cannot add detail, how faceting appears and how to judge polygon density for a target size.",
+      "lede": "Scaling multiplies existing geometry. If facets are visible at the source size, they will be larger after upscaling.",
+      "cta": {
+        "label": "Open the matching tool",
+        "href": "/tools/stl-inspector/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [
+        "/guides/upscaling-3d-prints-detail-limit"
+      ],
+      "sections": [
+        {
+          "heading": "Detail is already in the mesh",
+          "paragraphs": [
+            "A larger print interpolates between the same vertices. Curved surfaces look faceted when a facet spans a visible distance, so more polygons are needed for a larger target size.",
+            "If the source lacks geometry, no slicer setting can invent it. Look for a higher-density original instead of relying on scale."
+          ]
+        },
+        {
+          "heading": "Watertight and thin walls",
+          "paragraphs": [
+            "Upscaling also amplifies wall thickness. Very thin walls that were marginal at small size may become printable; inverted normals and open edges do not improve with scale."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Scaling",
+          "value": "No new vertices"
+        },
+        {
+          "label": "Risk",
+          "value": "Visible facets"
+        },
+        {
+          "label": "Check",
+          "value": "Watertight mesh"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Facet span",
+          "expression": "surface length / triangle count",
+          "note": ""
+        }
+      ],
+      "calculator": null,
+      "hub": null
+    },
+    {
+      "path": "/mesh/resin-shrinkage-and-tolerances/",
+      "template": "guide",
+      "phase": 1,
+      "pillar": "mesh",
+      "title": "Resin Cure Shrinkage & Mechanical Pin Clearance Guide",
+      "h1": "Resin shrinkage and pin clearances",
+      "description": "How photopolymer cure shrinkage affects dimensions and how to size pin joints with a repeatable clearance.",
+      "lede": "Shrinkage is measurable and compensable. Fit comes from a stated clearance, not from trial and error alone.",
+      "cta": {
+        "label": "Open the matching tool",
+        "href": "/tools/resin-shrinkage-calculator/"
+      },
+      "diagram": null,
+      "related": [],
+      "legacy": [],
+      "sections": [
+        {
+          "heading": "Measure the shrink",
+          "paragraphs": [
+            "Print a calibration bar, measure it after a consistent wash and cure, and compute the percentage difference from the modelled size. Apply the inverse factor to the next print.",
+            "Shrinkage varies with geometry, exposure and post-processing, so keep the measurement routine identical each time."
+          ]
+        },
+        {
+          "heading": "Clearance for pins",
+          "paragraphs": [
+            "For a socket and pin, decide a diametral clearance and apply it to the socket after shrinkage compensation. A small, consistent clearance beats guessing from one test fit.",
+            "Record the measured bore, the target bore and the compensation factor together so the next joint starts from data."
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "label": "Typical shrink",
+          "value": "0.5–2%"
+        },
+        {
+          "label": "Compensation",
+          "value": "1 / (1 − s)"
+        },
+        {
+          "label": "Fit",
+          "value": "Stated clearance"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Measured shrink",
+          "expression": "(expected − actual) / expected × 100",
+          "note": ""
+        },
+        {
+          "name": "Factor",
+          "expression": "1 / (1 − s)",
+          "note": ""
+        }
+      ],
+      "calculator": null,
+      "hub": null
+    }
+  ]
+}

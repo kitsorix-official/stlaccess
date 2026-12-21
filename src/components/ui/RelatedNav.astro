@@ -1,0 +1,25 @@
+---
+import { relatedPages, type PageEntry } from '@/data/site';
+
+interface Props {
+  page: PageEntry;
+}
+
+const { page } = Astro.props;
+const related = relatedPages(page);
+---
+
+{
+  related.length > 0 && (
+    <nav class="related" aria-label="Related references">
+      <h2>Related references</h2>
+      <ul>
+        {related.map((entry) => (
+          <li>
+            <a href={entry.path}>{entry.title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}

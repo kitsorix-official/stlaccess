@@ -31,6 +31,11 @@ if (!fs.existsSync(dist)) {
   process.exit(1);
 }
 
+const manifest = JSON.parse(read(path.join(root, "src", "data", "pages.json")));
+const expectedUrls = manifest.pages.map((page) => `${manifest.site}${page.path}`);
+const expectedPaths = new Set(manifest.pages.map((page) => page.path));
+const canonicalTags = [];
+
 const allFiles = walk(dist);
 const htmlFiles = allFiles.filter((f) => f.endsWith(".html"));
 const jsFiles = allFiles.filter((f) => f.endsWith(".js"));
@@ -39,10 +44,23 @@ const cssFiles = allFiles.filter((f) => f.endsWith(".css"));
 const required = [
   "index.html",
   "404.html",
+  "index.md",
   "robots.txt",
   "sitemap.xml",
   "_headers",
   "_redirects",
+  "llms.txt",
+  "app.js",
+  "workbench.js",
+  "OrbitControls.js",
+  "template-ui.js",
+  "calculator-demo.js",
+  "three.module.js",
+  "three.core.js",
+  "diagrams/32mm-vs-28mm-eye-level.svg",
+  "diagrams/arachne-vs-classic-walls.svg",
+  "diagrams/fdm-tilt-orientation-45deg.svg",
+  "diagrams/stl-unit-scaling-10x.svg",
   "js/home.js",
   "js/404.js",
   "js/observer.js",
@@ -101,6 +119,15 @@ const secretPatterns = [
 for (const file of htmlFiles) {
   const html = read(file);
   const name = rel(file);
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/);
+
+  if (name.endsWith("/404.html")) {
+    if (canonical) problems.push(`${name}: noindex page should not have a canonical tag`);
+  } else if (!canonical) {
+    problems.push(`${name}: missing canonical link`);
+  } else {
+    canonicalTags.push(canonical[1]);
+  }
 
   if (/<script(?![^>]*\bsrc=)[^>]*>[\s\S]*?<\/script>/i.test(html)) {
     problems.push(`${name}: contains an inline <script> block`);
@@ -196,25 +223,60 @@ for (const file of jsFiles) {
     if (pattern.test(js)) problems.push(`${name}: ${label}`);
   }
 
-  if (/http:\/\//i.test(js)) problems.push(`${name}: insecure http:// URL`);
+  // The vendored Three.js files contain documentation URLs inside comments only.
+  const vendoredThree = name.endsWith("/three.module.js") || name.endsWith("/three.core.js");
+  if (!vendoredThree && /http:\/\//i.test(js)) {
+    problems.push(`${name}: insecure http:// URL`);
+  }
 
   for (const [label, pattern] of secretPatterns) {
     if (pattern.test(js)) problems.push(`${name}: possible secret (${label})`);
   }
 }
 
-// --- Sitemap ----------------------------------------------------------------
+// --- Sitemap and canonicals --------------------------------------------------
 
 const sitemap = read(path.join(dist, "sitemap.xml"));
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
-if (locs.length !== 1 || locs[0] !== "https://stlaccess.com/") {
-  problems.push(`sitemap should contain only https://stlaccess.com/ (found: ${locs.join(", ") || "none"})`);
-}
+const missingLocs = expectedUrls.filter((url) => !locs.includes(url));
+const extraLocs = locs.filter((url) => !expectedUrls.includes(url));
+if (missingLocs.length) problems.push(`sitemap is missing: ${missingLocs.join(", ")}`);
+if (extraLocs.length) problems.push(`sitemap has unexpected URLs: ${extraLocs.join(", ")}`);
+if (new Set(locs).size !== locs.length) problems.push("sitemap contains duplicate URLs");
 if (!/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(sitemap)) {
   warnings.push("sitemap lastmod is missing or not YYYY-MM-DD");
 }
 
-// --- robots.txt -------------------------------------------------------------
+const missingCanonicals = expectedUrls.filter((url) => !canonicalTags.includes(url));
+if (missingCanonicals.length) {
+  problems.push(`pages missing matching canonical tags: ${missingCanonicals.join(", ")}`);
+}
+if (new Set(canonicalTags).size !== canonicalTags.length) {
+  problems.push("duplicate canonical tags across pages");
+}
+
+// --- Redirects, llms.txt and robots.txt --------------------------------------
+
+const redirectLines = read(path.join(dist, "_redirects"))
+  .split(/\r?\n/)
+  .map((line) => line.trim())
+  .filter((line) => line && !line.startsWith("#"));
+for (const line of redirectLines) {
+  const parts = line.split(/\s+/);
+  if (parts.length !== 3 || parts[2] !== "301") {
+    problems.push(`malformed redirect rule: ${line}`);
+    continue;
+  }
+  if (parts[0] === parts[1]) problems.push(`redirect loops to itself: ${line}`);
+  if (!expectedPaths.has(parts[1].split("?")[0])) {
+    problems.push(`redirect target is not a canonical page: ${line}`);
+  }
+}
+
+const llms = read(path.join(dist, "llms.txt"));
+for (const url of expectedUrls) {
+  if (!llms.includes(`(${url})`)) problems.push(`llms.txt is missing ${url}`);
+}
 
 const robots = read(path.join(dist, "robots.txt"));
 const robotLines = robots.split(/\r?\n/).map((line) => line.trim());
@@ -223,6 +285,11 @@ if (!robotLines.includes("Sitemap: https://stlaccess.com/sitemap.xml")) {
 }
 if (!/^User-agent:\s*\*/im.test(robots)) {
   problems.push("robots.txt is missing a User-agent: * rule");
+}
+for (const agent of ["Googlebot", "bingbot", "OAI-SearchBot", "PerplexityBot", "Claude-SearchBot"]) {
+  if (!new RegExp(`^User-agent:\\s*${agent}\\s*$`, "im").test(robots)) {
+    problems.push(`robots.txt is missing ${agent}`);
+  }
 }
 
 if (warnings.length) {

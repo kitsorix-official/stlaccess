@@ -4,7 +4,7 @@ export default defineConfig({
   site: 'https://stlaccess.com',
   output: 'static',
   build: {
-    format: 'file',
+    format: 'directory',
     inlineStylesheets: 'never'
   }
 });

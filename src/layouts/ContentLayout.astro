@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import homeStylesHref from '@/styles/home.css?url';
+import contentStylesHref from '@/styles/content.css?url';
+import { pageTitle, type PageEntry } from '@/data/site';
+
+interface Props {
+  page: PageEntry;
+}
+
+const { page } = Astro.props;
+---
+
+<BaseLayout
+  title={pageTitle(page)}
+  description={page.description}
+  canonicalPath={page.path}
+  bodyClass="content-page"
+>
+  <link slot="head" rel="stylesheet" href={homeStylesHref} />
+  <link slot="head" rel="stylesheet" href={contentStylesHref} />
+
+  <SiteHeader statusText="Local tools & guides" showStatus={true} />
+
+  <main id="main" class="content-main">
+    <slot />
+  </main>
+
+  <SiteFooter />
+
+  <script is:inline defer src="/template-ui.js"></script>
+</BaseLayout>

@@ -1,5 +1,5 @@
 ---
-import { site } from '@/data/site';
+import { site, pillars } from '@/data/site';
 
 interface Props {
   statusText?: string;
@@ -15,6 +15,18 @@ const { statusText = 'Building v2', showStatus = true } = Astro.props;
       <span class="brand-mark" aria-hidden="true">S</span>
       <span>{site.name}</span>
     </a>
+
+    <nav class="pillar-nav" id="pillar-nav" aria-label="Site sections">
+      {
+        pillars.map((pillar) => (
+          <a href={pillar.path} aria-current={Astro.url.pathname.startsWith(pillar.path) ? 'page' : undefined}>
+            {pillar.title}
+          </a>
+        ))
+      }
+      <a href="/about/">About</a>
+    </nav>
+
     {
       showStatus && (
         <div class="status" role="status" aria-live="polite">
@@ -23,5 +35,15 @@ const { statusText = 'Building v2', showStatus = true } = Astro.props;
         </div>
       )
     }
+
+    <button
+      class="nav-toggle"
+      type="button"
+      data-nav-toggle
+      aria-controls="pillar-nav"
+      aria-expanded="false"
+    >
+      Menu
+    </button>
   </div>
 </header>

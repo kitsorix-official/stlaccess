@@ -1,0 +1,87 @@
+---
+import ContentLayout from '@/layouts/ContentLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import ToolCta from '@/components/ui/ToolCta.astro';
+import RelatedNav from '@/components/ui/RelatedNav.astro';
+import Diagram from '@/components/ui/Diagram.astro';
+import { pillarTitle, type PageEntry } from '@/data/site';
+
+interface Props {
+  page: PageEntry;
+}
+
+const { page } = Astro.props;
+---
+
+<ContentLayout page={page}>
+  <article class="article">
+    <Breadcrumbs page={page} />
+
+    <header class="article-head">
+      <p class="eyebrow">{pillarTitle(page.pillar)} · {page.phase === 2 ? 'Expanded reference' : 'Technical guide'}</p>
+      <h1>{page.h1}</h1>
+      <p class="lede">{page.lede}</p>
+      <ToolCta cta={page.cta} />
+    </header>
+
+    {
+      page.facts.length > 0 && (
+        <dl class="facts">
+          {page.facts.map((fact) => (
+            <div>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+
+    {
+      page.diagram && (
+        <Diagram
+          src={page.diagram}
+          alt={`Diagram for ${page.h1}`}
+          caption="External diagram — loaded as an image, never embedded in the article."
+        />
+      )
+    }
+
+    {
+      page.sections.map((section) => (
+        <section class="article-section">
+          <h2>{section.heading}</h2>
+          {section.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+          {section.items && (
+            <ul>
+              {section.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))
+    }
+
+    {
+      page.formulas.length > 0 && (
+        <section class="article-section formulas">
+          <h2>Formula directory</h2>
+          <ul>
+            {page.formulas.map((formula) => (
+              <li>
+                <strong>{formula.name}</strong>
+                <code>{formula.expression}</code>
+                {formula.note && <span>{formula.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <RelatedNav page={page} />
+  </article>
+</ContentLayout>

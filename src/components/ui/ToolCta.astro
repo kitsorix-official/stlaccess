@@ -1,0 +1,15 @@
+---
+import type { PageCta } from '@/data/site';
+
+interface Props {
+  cta: PageCta;
+  label?: string;
+}
+
+const { cta, label } = Astro.props;
+---
+
+<div class="cta-row">
+  <a class="btn btn-primary" href={cta.href}>{label ?? cta.label}</a>
+  <span class="cta-note">Runs locally in your browser</span>
+</div>

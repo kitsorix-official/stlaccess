@@ -1,0 +1,164 @@
+---
+interface FieldOption {
+  value: string;
+  label: string;
+  density?: string;
+  selected?: boolean;
+}
+
+interface Field {
+  label: string;
+  name: string;
+  type?: string;
+  value?: string;
+  step?: string;
+  min?: string;
+  hint?: string;
+  options?: FieldOption[];
+}
+
+const scaleOptions: FieldOption[] = [
+  { value: '28mm', label: '28 mm class' },
+  { value: '32mm', label: '32 mm class' },
+  { value: '15mm', label: '15 mm class' },
+  { value: '6mm', label: '6 mm epic' },
+  { value: '8mm', label: '8 mm epic' },
+  { value: '1:48', label: '1:48' },
+  { value: '1:56', label: '1:56' },
+  { value: '1:35', label: '1:35' },
+];
+const fromOptions = scaleOptions.map((option) => ({ ...option, selected: option.value === '32mm' }));
+const toOptions = scaleOptions.map((option) => ({ ...option, selected: option.value === '28mm' }));
+
+const configs: Record<string, Field[]> = {
+  scale: [
+    {
+      label: 'Mode',
+      name: 'mode',
+      options: [
+        { value: 'tabletop', label: 'Tabletop class to class' },
+        { value: 'real', label: 'Real world to miniature' },
+      ],
+    },
+    { label: 'From scale', name: 'from', options: fromOptions },
+    { label: 'To scale', name: 'to', options: toOptions },
+    { label: 'Real dimension', name: 'realSize', type: 'number', value: '210', step: 'any', min: '0' },
+    {
+      label: 'Real dimension unit',
+      name: 'realUnit',
+      options: [
+        { value: 'cm', label: 'Centimetres' },
+        { value: 'mm', label: 'Millimetres' },
+        { value: 'in', label: 'Inches' },
+      ],
+    },
+    { label: 'Custom source height (mm)', name: 'customFrom', type: 'number', value: '32', step: 'any', min: '0' },
+    { label: 'Custom target height (mm)', name: 'customTo', type: 'number', value: '28', step: 'any', min: '0' },
+  ],
+  filament: [
+    { label: 'Modelled volume', name: 'volume', type: 'number', value: '12500', step: 'any', min: '0' },
+    {
+      label: 'Volume unit',
+      name: 'volumeUnit',
+      options: [
+        { value: 'mm3', label: 'mm³' },
+        { value: 'cm3', label: 'cm³' },
+        { value: 'in3', label: 'in³' },
+      ],
+    },
+    {
+      label: 'Polymer',
+      name: 'material',
+      options: [
+        { value: 'pla', label: 'PLA (1.24 g/cm³)', density: '1.24' },
+        { value: 'petg', label: 'PETG (1.27 g/cm³)', density: '1.27' },
+        { value: 'abs', label: 'ABS (1.04 g/cm³)', density: '1.04' },
+        { value: 'tpu', label: 'TPU (1.21 g/cm³)', density: '1.21' },
+        { value: 'custom', label: 'Custom density', density: '1.24' },
+      ],
+    },
+    { label: 'Custom density (g/cm³)', name: 'density', type: 'number', value: '1.24', step: 'any', min: '0' },
+    { label: 'Infill (%)', name: 'infill', type: 'number', value: '15', step: 'any', min: '0' },
+    { label: 'Spool weight (g)', name: 'spoolWeight', type: 'number', value: '1000', step: 'any', min: '1' },
+    { label: 'Spool price', name: 'spoolPrice', type: 'number', value: '20', step: 'any', min: '0' },
+  ],
+  shrinkage: [
+    { label: 'Measured shrink (%)', name: 'shrink', type: 'number', value: '1', step: 'any', min: '0' },
+    { label: 'Target bore (mm)', name: 'bore', type: 'number', value: '4', step: 'any', min: '0' },
+    { label: 'Target height (mm)', name: 'height', type: 'number', value: '32', step: 'any', min: '0' },
+  ],
+  layer: [
+    { label: 'Model height (mm)', name: 'height', type: 'number', value: '32', step: 'any', min: '0' },
+    {
+      label: 'Layer height (mm)',
+      name: 'layer',
+      options: [
+        { value: '0.2', label: '0.2 mm (standard fine)' },
+        { value: '0.1', label: '0.1 mm (fine nozzle)' },
+        { value: '0.4', label: '0.4 mm (draft)' },
+      ],
+    },
+    {
+      label: 'Tilt angle',
+      name: 'tilt',
+      options: [
+        { value: '0', label: 'Upright (0°)' },
+        { value: '30', label: '30°' },
+        { value: '45', label: '45°' },
+      ],
+    },
+  ],
+  calibration: [
+    { label: 'Base diameter (mm)', name: 'base', type: 'number', value: '30', step: 'any', min: '1' },
+    { label: 'Base thickness (mm)', name: 'baseHeight', type: 'number', value: '2', step: 'any', min: '0.5' },
+    { label: 'Step count', name: 'steps', type: 'number', value: '4', step: '1', min: '1' },
+    { label: 'Step rise (mm)', name: 'rise', type: 'number', value: '5', step: 'any', min: '0.5' },
+    { label: 'Bar width (mm)', name: 'barWidth', type: 'number', value: '6', step: 'any', min: '0.5' },
+  ],
+};
+
+const { calculator = 'scale' } = Astro.props as { calculator?: string };
+const fields = configs[calculator] ?? configs.scale;
+---
+
+<form class="calc-form" data-calc={calculator}>
+  <div class="fields">
+    {
+      fields.map((field) => (
+        <label class="field">
+          <span>{field.label}</span>
+          {field.options ? (
+            <select name={field.name}>
+              {field.options.map((option) => (
+                <option value={option.value} data-density={option.density} selected={option.selected}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <input
+              name={field.name}
+              type={field.type ?? 'number'}
+              value={field.value}
+              step={field.step}
+              min={field.min}
+            />
+          )}
+          {field.hint && <small>{field.hint}</small>}
+        </label>
+      ))
+    }
+  </div>
+
+  <div class="calc-output" role="status" aria-live="polite">
+    <span class="calc-output-label">Result</span>
+    <strong data-calc-result>Update the inputs to see the result.</strong>
+    <span data-calc-detail></span>
+  </div>
+
+  {
+    calculator === 'calibration' && (
+      <button class="btn btn-primary" type="button" data-download-stl>Download calibration STL</button>
+    )
+  }
+</form>

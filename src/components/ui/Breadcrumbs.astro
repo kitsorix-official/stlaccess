@@ -1,0 +1,26 @@
+---
+import { pillarPath, pillarTitle, type PageEntry } from '@/data/site';
+
+interface Props {
+  page: PageEntry;
+}
+
+const { page } = Astro.props;
+const rootCurrent = page.pillar === 'core';
+---
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/" aria-current={rootCurrent ? 'page' : undefined}>Home</a>
+  <span aria-hidden="true">/</span>
+  {
+    rootCurrent ? (
+      <span aria-current="page">{page.h1}</span>
+    ) : (
+      <>
+        <a href={pillarPath(page.pillar)}>{pillarTitle(page.pillar)}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{page.h1}</span>
+      </>
+    )
+  }
+</nav>

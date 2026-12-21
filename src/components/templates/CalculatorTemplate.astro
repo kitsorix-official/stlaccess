@@ -1,0 +1,61 @@
+---
+import ContentLayout from '@/layouts/ContentLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import ToolCta from '@/components/ui/ToolCta.astro';
+import RelatedNav from '@/components/ui/RelatedNav.astro';
+import CalculatorForm from '@/components/calculators/CalculatorForm.astro';
+import type { PageEntry } from '@/data/site';
+
+interface Props {
+  page: PageEntry;
+}
+
+const { page } = Astro.props;
+---
+
+<ContentLayout page={page}>
+  <article class="article calculator-page">
+    <Breadcrumbs page={page} />
+
+    <header class="article-head">
+      <p class="eyebrow">Local calculator · Tools</p>
+      <h1>{page.h1}</h1>
+      <p class="lede">{page.lede}</p>
+    </header>
+
+    <CalculatorForm calculator={page.calculator ?? 'scale'} />
+
+    {
+      page.formulas.length > 0 && (
+        <section class="article-section formulas">
+          <h2>Formula</h2>
+          <ul>
+            {page.formulas.map((formula) => (
+              <li>
+                <strong>{formula.name}</strong>
+                <code>{formula.expression}</code>
+                {formula.note && <span>{formula.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      page.sections.map((section) => (
+        <section class="article-section">
+          <h2>{section.heading}</h2>
+          {section.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </section>
+      ))
+    }
+
+    <ToolCta cta={page.cta} label="Read the supporting guide" />
+    <RelatedNav page={page} />
+  </article>
+
+  <script is:inline defer src="/calculator-demo.js"></script>
+</ContentLayout>
