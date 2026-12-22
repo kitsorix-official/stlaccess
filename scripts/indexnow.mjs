@@ -1,7 +1,19 @@
+import fs from "node:fs";
+import path from "node:path";
+
 const KEY = "9dbd07f275014956985b10cb375fe465";
 const HOST = "stlaccess.com";
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
-const URLS = [`https://${HOST}/`];
+
+const root = process.cwd();
+const keyFile = path.join(root, "public", `${KEY}.txt`);
+if (!fs.existsSync(keyFile) || fs.readFileSync(keyFile, "utf8").trim() !== KEY) {
+  console.error(`IndexNow key file ${KEY}.txt is missing or does not match the key.`);
+  process.exit(1);
+}
+
+const manifest = JSON.parse(fs.readFileSync(path.join(root, "src", "data", "pages.json"), "utf8"));
+const URLS = manifest.pages.map((page) => `${manifest.site}${page.path}`);
 
 const ENDPOINTS = [
   "https://api.indexnow.org/indexnow",

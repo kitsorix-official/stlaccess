@@ -2,15 +2,61 @@
 import { site } from '@/data/site';
 ---
 
-<footer class="site" role="contentinfo">
-  <div class="wrap foot">
-    <a class="brand" href="/" aria-label={`${site.name} home`}>
-      <span class="brand-mark" aria-hidden="true">S</span>
-      <span>{site.name}</span>
-    </a>
-    <p class="foot-note">
-      {site.domain} · Tools only · No hosted files · Built for hobby &amp; semi-pro 3D printing.
-    </p>
-    <p>© <span id="year"></span> {site.name}</p>
+<footer class="site-footer" role="contentinfo">
+  <div class="site-footer-inner">
+    <div class="site-footer-main">
+      <div class="site-footer-about">
+        <a class="site-brand" href="/" aria-label={`${site.name} home`}>
+          <span class="site-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+              <polyline points="3 7 12 12 21 7"></polyline>
+              <line x1="12" y1="22" x2="12" y2="12"></line>
+            </svg>
+          </span>
+          <span>stl<span class="site-brand-accent">access</span></span>
+        </a>
+        <p>
+          Browser-based STL inspection, scale conversion and 3D print math. Every file stays in your browser memory:
+          no uploads, no accounts, no tracking cookies.
+        </p>
+      </div>
+
+      <nav class="site-footer-links" aria-label="Footer navigation">
+        <div class="site-footer-col">
+          <h2>Tools</h2>
+          <a href="/tools/stl-inspector/">STL Inspector</a>
+          <a href="/tools/scale-converter/">Scale Converter</a>
+          <a href="/tools/filament-calculator/">Filament Calculator</a>
+          <a href="/tools/">All tools</a>
+        </div>
+        <div class="site-footer-col">
+          <h2>Guides</h2>
+          <a href="/scale/">Scale &amp; miniatures</a>
+          <a href="/fdm/">FDM printing</a>
+          <a href="/mesh/">Mesh &amp; STL</a>
+          <a href="/about/">About &amp; methodology</a>
+        </div>
+        <div class="site-footer-col">
+          <h2>Legal</h2>
+          <a href="/privacy/">Privacy policy</a>
+          <a href="/about/">Zero affiliation</a>
+          <p class="site-footer-legal-note">
+            Independent, brand-free reference. Methods and formulae only; no product reviews or manufacturer
+            endorsements.
+          </p>
+        </div>
+      </nav>
+    </div>
+
+    <div class="site-footer-bottom">
+      <p>© <span id="year">2026</span> {site.name}. All rights reserved.</p>
+      <div class="site-footer-discovery" aria-label="Machine-readable site resources">
+        <a href="/sitemap.xml">Sitemap</a>
+        <a href="/robots.txt">robots.txt</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/index.md">index.md</a>
+      </div>
+    </div>
   </div>
 </footer>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
 import MemoryGame from '@/components/not-found/MemoryGame.astro';
 import notFoundStylesHref from '@/styles/404.css?url';
 import { site } from '@/data/site';
@@ -39,11 +40,9 @@ import { site } from '@/data/site';
       <MemoryGame />
     </main>
 
-    <footer class="site">
-      <span>© <span id="year"></span> {site.name}</span>
-      <a href="/">Return home →</a>
-    </footer>
   </div>
+
+  <SiteFooter />
 
   <script is:inline defer src="/js/404.js"></script>
 </BaseLayout>

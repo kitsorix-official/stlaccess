@@ -194,22 +194,4 @@ body.page-404 .egg .egg-strong {
   color: #ffffff;
 }
 
-body.page-404 footer.site {
-  margin-top: 28px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  color: #9a9a9a;
-  font-size: 0.85rem;
-}
-body.page-404 footer a {
-  color: #d6d6d6;
-  text-decoration: none;
-}
-body.page-404 footer a:hover {
-  color: var(--accent);
-}
+
